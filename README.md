@@ -34,7 +34,7 @@ The resulting score represents a standardized measure of perceived usability and
 
 ### Study Management
 
-- [ ] Researcher registration and authentication;
+- [ ] Researcher registration
 - [ ] Study creation, editing, and management;
 - [ ] Generation of shareable participation links;
 - [ ] Opening and closing of data collection.
