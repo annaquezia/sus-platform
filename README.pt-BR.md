@@ -34,7 +34,7 @@ O escore obtido representa uma medida padronizada de usabilidade percebida, não
 
 ### Gerenciamento de estudos
 
-- [ ] Cadastro e autenticação de pesquisadores;
+- [ ] Cadastro de pesquisadores;
 - [ ] Criação, edição e gerenciamento de estudos;
 - [ ] Geração de links para participação;
 - [ ] Controle de abertura e encerramento das coletas.
