@@ -58,9 +58,51 @@ The resulting score represents a standardized measure of perceived usability and
 ## Technologies
 
 - **Next.js:** Framework for web application development;
-- **React:** Library for building user interfaces.
+- **React:** Library for building user interfaces;
+- **TypeScript:** Project language, in strict mode;
+- **PostgreSQL** with **Drizzle ORM:** Database and migrations;
+- **Zod:** Validation of input data and shape of API responses;
+- **TanStack Query:** Data fetching and caching in the browser;
+- **Tailwind CSS:** Styling;
+- **Biome:** Linting and formatting.
 
-Additional technologies will be defined throughout the development process.
+## Getting Started
+
+Prerequisites: **Node.js 22.18 or later** (24 recommended) and **Docker**, for the local PostgreSQL.
+
+```sh
+npm install                  # dependencies
+cp .env.example .env.local   # environment variables
+npm run db:up                # PostgreSQL in Docker (port 5432)
+npm run db:migrate           # creates the tables
+npm run dev                  # http://localhost:3000
+```
+
+If port 5432 is already in use, set another one in `POSTGRES_PORT` when starting the database and adjust `DATABASE_URL` in `.env.local`.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build |
+| `npm test` | Tests, including the SUS scoring verification cases |
+| `npm run typecheck` | Type checking |
+| `npm run check` | Lint and format (fixes what it can) |
+| `npm run check:ci` | Lint and format, without changing files |
+| `npm run db:up` / `npm run db:down` | Starts or stops the local PostgreSQL |
+| `npm run db:generate` | Generates a migration from schema changes |
+| `npm run db:migrate` | Applies pending migrations |
+
+## Documentation
+
+The project documentation is written in Portuguese.
+
+| Document | Contents |
+| --- | --- |
+| [docs/REQUISITOS.md](docs/REQUISITOS.md) | Functional and non-functional requirements and scoring rules |
+| [docs/ARQUITETURA.md](docs/ARQUITETURA.md) | Layers, folder structure, data model and how to add a route |
+| [docs/API.md](docs/API.md) | Contract of every API route |
+| [docs/WIREFRAMES.md](docs/WIREFRAMES.md) | Screen wireframes and the routes each one consumes |
+| [docs/CALCULO_SUS.md](docs/CALCULO_SUS.md) | Core that validates answers and computes the SUS score |
 
 ## Development Principles
 

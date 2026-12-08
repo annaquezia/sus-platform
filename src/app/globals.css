@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+/*
+ * Wireframe baseline: neutral colors and the system font stack only.
+ * The visual identity (palette, typography, spacing scale) is still to be
+ * defined; declare its tokens here with `@theme` when it is.
+ */
+:root {
+  color-scheme: light;
+}
