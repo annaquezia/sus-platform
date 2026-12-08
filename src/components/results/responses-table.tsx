@@ -9,15 +9,21 @@ import type { StudyResponse } from "@/types/results";
  */
 export function ResponsesTable({ responses }: { responses: StudyResponse[] }) {
   return (
-    <div className="overflow-x-auto rounded-md border border-neutral-300 bg-white">
+    <section
+      className="results-table-scroll"
+      aria-label="Tabela de respostas individuais"
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: allow keyboard scrolling.
+      tabIndex={0}
+    >
       <table className="w-full text-sm">
         <caption className="sr-only">
-          Respostas individuais: código, dez marcações e escore SUS
+          Respostas individuais: número, código do envio, dez marcações e escore
+          SUS
         </caption>
-        <thead className="border-b border-neutral-300 text-left">
+        <thead className="text-left">
           <tr>
             <th scope="col" className="px-3 py-2">
-              Código
+              Resposta nº
             </th>
             {SUS_STATEMENTS.map((statement, index) => (
               <th
@@ -35,10 +41,15 @@ export function ResponsesTable({ responses }: { responses: StudyResponse[] }) {
           </tr>
         </thead>
         <tbody>
-          {responses.map((response) => (
-            <tr key={response.code} className="border-t border-neutral-200">
+          {responses.map((response, index) => (
+            <tr key={response.code}>
               <th scope="row" className="px-3 py-2 text-left font-mono">
-                {response.code}
+                <details className="results-response-code">
+                  <summary aria-label={`Código da resposta ${index + 1}`}>
+                    {index + 1}
+                  </summary>
+                  <span>Código: {response.code}</span>
+                </details>
               </th>
               {response.answers.map((answer, index) => (
                 <td
@@ -56,6 +67,6 @@ export function ResponsesTable({ responses }: { responses: StudyResponse[] }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </section>
   );
 }

@@ -22,11 +22,11 @@ export const SUS_STATEMENTS = [
   "Eu precisei aprender várias coisas novas antes de conseguir usar o sistema.",
 ] as const;
 
-/** The five points of the scale. Only the extremes carry a label (FR-04). */
+/** The five points of the scale. Render each label beside its option. */
 export const SUS_SCALE = [
   { value: 1, label: "Discordo totalmente" },
-  { value: 2, label: null },
-  { value: 3, label: null },
-  { value: 4, label: null },
+  { value: 2, label: "Discordo" },
+  { value: 3, label: "Nem concordo nem discordo" },
+  { value: 4, label: "Concordo" },
   { value: 5, label: "Concordo totalmente" },
 ] as const;

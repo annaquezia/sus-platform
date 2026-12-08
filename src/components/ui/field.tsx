@@ -7,7 +7,7 @@ import {
 import { cn } from "@/lib/utils/cn";
 
 const control =
-  "w-full rounded-md border border-neutral-400 bg-white px-3 py-2 text-base text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 aria-invalid:border-red-700";
+  "w-full rounded-[.85rem] border border-[var(--line)] bg-white px-3 py-2 text-base aria-invalid:border-red-700";
 
 interface FieldShellProps {
   id: string;
@@ -50,7 +50,10 @@ interface FieldProps {
   error?: string;
 }
 
-export type TextFieldProps = FieldProps & InputHTMLAttributes<HTMLInputElement>;
+export type TextFieldProps = FieldProps &
+  InputHTMLAttributes<HTMLInputElement> & {
+    endAction?: ReactNode;
+  };
 
 export function TextField({
   label,
@@ -58,20 +61,32 @@ export function TextField({
   error,
   id,
   className,
+  endAction,
   ...rest
 }: TextFieldProps) {
   const generatedId = useId();
   const fieldId = id ?? generatedId;
 
+  const input = (
+    <input
+      id={fieldId}
+      className={cn(control, "min-h-11", className)}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={describedBy(fieldId, hint, error)}
+      {...rest}
+    />
+  );
+
   return (
     <FieldShell id={fieldId} label={label} hint={hint} error={error}>
-      <input
-        id={fieldId}
-        className={cn(control, "min-h-11", className)}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy(fieldId, hint, error)}
-        {...rest}
-      />
+      {endAction ? (
+        <div className="field-with-action">
+          {input}
+          {endAction}
+        </div>
+      ) : (
+        input
+      )}
     </FieldShell>
   );
 }

@@ -2,10 +2,15 @@
 
 import Link from "next/link";
 import { LoadingState } from "@/components/layout/loading-state";
-import { PageHeader } from "@/components/layout/page-header";
 import { StaleDataNotice } from "@/components/layout/stale-data-notice";
 import { ResponsesTable } from "@/components/results/responses-table";
-import { ResultsSummary } from "@/components/results/results-summary";
+import {
+  ItemAnalysis,
+  ResultsSummary,
+  ScoreDistribution,
+} from "@/components/results/results-summary";
+import { StudyNavigation } from "@/components/studies/study-navigation";
+import { StudyStatusBadge } from "@/components/studies/study-status-badge";
 import { Alert } from "@/components/ui/alert";
 import { buttonClassName } from "@/components/ui/button";
 import { useStudy, useStudyResponses, useStudyResults } from "@/hooks/queries";
@@ -19,6 +24,17 @@ import { errorMessage, exportUrls } from "@/services/api";
  * `GET .../export/summary` and `GET .../export/responses`.
  */
 export function StudyResultsContent({ studyId }: { studyId: string }) {
+  return (
+    <div className="study-workspace">
+      <StudyNavigation />
+      <div className="study-content">
+        <StudyResultsPanel studyId={studyId} />
+      </div>
+    </div>
+  );
+}
+
+function StudyResultsPanel({ studyId }: { studyId: string }) {
   const study = useStudy(studyId);
   const results = useStudyResults(studyId);
   const responses = useStudyResponses(studyId);
@@ -35,13 +51,33 @@ export function StudyResultsContent({ studyId }: { studyId: string }) {
   }
 
   return (
-    <>
+    <div className="results-page">
       {error && <StaleDataNotice />}
-      <PageHeader
-        title="Resultados"
-        description={study.data.title}
-        actions={
-          <>
+      <header className="study-detail-heading results-intro">
+        <div>
+          <Link href={`/studies/${studyId}`} className="study-detail-back">
+            <span aria-hidden="true">←</span> Voltar ao estudo
+          </Link>
+          <h1 className="section-title">Resultados</h1>
+          <p>{study.data.title}</p>
+        </div>
+        <StudyStatusBadge status={study.data.status} />
+      </header>
+
+      <ResultsSummary results={results.data} />
+
+      <div className="results-insights">
+        <ScoreDistribution responses={responses.data.data} />
+        <section className="results-exports" aria-labelledby="exports-title">
+          <h2 id="exports-title">Exportar dados</h2>
+          <div className="actions">
+            <a
+              href={exportUrls.workbook(studyId)}
+              download
+              className={buttonClassName("primary")}
+            >
+              Baixar Excel com dashboard
+            </a>
             <a
               href={exportUrls.summary(studyId)}
               download
@@ -56,30 +92,23 @@ export function StudyResultsContent({ studyId }: { studyId: string }) {
             >
               Baixar respostas (CSV)
             </a>
-          </>
-        }
-      />
-      <p>
-        <Link href={`/studies/${studyId}`} className="underline">
-          Voltar ao estudo
-        </Link>
-      </p>
+          </div>
+        </section>
+      </div>
 
-      <ResultsSummary results={results.data} />
+      <ItemAnalysis responses={responses.data.data} />
 
       <section
         aria-labelledby="responses-title"
-        className="flex flex-col gap-3"
+        className="results-individuals"
       >
-        <h2 id="responses-title" className="text-lg font-medium">
-          Respostas individuais
-        </h2>
+        <h2 id="responses-title">Respostas individuais</h2>
         {responses.data.total === 0 ? (
-          <Alert>Este estudo ainda não recebeu respostas.</Alert>
+          <p>Este estudo ainda não recebeu respostas.</p>
         ) : (
           <ResponsesTable responses={responses.data.data} />
         )}
       </section>
-    </>
+    </div>
   );
 }

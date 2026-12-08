@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { LoadingState } from "@/components/layout/loading-state";
 import { StudiesContent } from "@/components/studies/studies-content";
+import { resolveStudyView } from "@/components/studies/study-views";
 
 export const metadata: Metadata = { title: "Estudos" };
 
-/** `/studies` — lightweight server shell; data is fetched by the content. */
-export default function StudiesPage() {
-  return <StudiesContent />;
+export default function StudiesPage({ searchParams }: PageProps<"/studies">) {
+  return (
+    <Suspense fallback={<LoadingState />}>
+      {searchParams.then(({ visao }) => {
+        const view = resolveStudyView(visao);
+        return <StudiesContent key={view} initialView={view} />;
+      })}
+    </Suspense>
+  );
 }
