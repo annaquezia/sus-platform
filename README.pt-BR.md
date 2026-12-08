@@ -58,9 +58,49 @@ O escore obtido representa uma medida padronizada de usabilidade percebida, não
 ## Tecnologias
 
 - **Next.js:** framework para desenvolvimento da aplicação web;
-- **React:** biblioteca para construção das interfaces de usuário.
+- **React:** biblioteca para construção das interfaces de usuário;
+- **TypeScript:** linguagem do projeto, em modo estrito;
+- **PostgreSQL** com **Drizzle ORM:** banco de dados e migrações;
+- **Zod:** validação dos dados de entrada e formato das respostas da API;
+- **TanStack Query:** busca e cache de dados no navegador;
+- **Tailwind CSS:** estilos;
+- **Biome:** lint e formatação.
 
-As demais tecnologias serão definidas ao longo do desenvolvimento do projeto.
+## Como executar
+
+Pré-requisitos: **Node.js 22.18 ou superior** (recomendado: 24) e **Docker**, para o PostgreSQL local.
+
+```sh
+npm install                  # dependências
+cp .env.example .env.local   # variáveis de ambiente
+npm run db:up                # PostgreSQL em Docker (porta 5432)
+npm run db:migrate           # cria as tabelas
+npm run dev                  # http://localhost:3000
+```
+
+Se a porta 5432 já estiver em uso, defina outra em `POSTGRES_PORT` ao subir o banco e ajuste `DATABASE_URL` em `.env.local`.
+
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` / `npm start` | Versão de produção |
+| `npm test` | Testes, incluindo os casos de verificação da pontuação SUS |
+| `npm run typecheck` | Verificação de tipos |
+| `npm run check` | Lint e formatação (corrige o que for possível) |
+| `npm run check:ci` | Lint e formatação, sem alterar arquivos |
+| `npm run db:up` / `npm run db:down` | Sobe ou derruba o PostgreSQL local |
+| `npm run db:generate` | Gera uma migração a partir de mudanças no schema |
+| `npm run db:migrate` | Aplica as migrações pendentes |
+
+## Documentação
+
+| Documento | Conteúdo |
+| --- | --- |
+| [docs/REQUISITOS.md](docs/REQUISITOS.md) | Requisitos funcionais, não funcionais e regras de pontuação |
+| [docs/ARQUITETURA.md](docs/ARQUITETURA.md) | Camadas, estrutura de pastas, modelo de dados e como adicionar uma rota |
+| [docs/API.md](docs/API.md) | Contrato de cada rota da API |
+| [docs/WIREFRAMES.md](docs/WIREFRAMES.md) | Wireframes das telas e as rotas que cada uma consome |
+| [docs/CALCULO_SUS.md](docs/CALCULO_SUS.md) | Núcleo de validação e cálculo do escore SUS |
 
 ## Princípios de desenvolvimento
 
