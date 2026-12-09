@@ -1,10 +1,8 @@
-import Link from "next/link";
-
-export function Brand({ href = "/" }: { href?: "/" | "/studies" }) {
+export function Brand() {
   return (
-    <Link href={href} className="brand">
+    <a href="/" className="brand" aria-label="SUS Platform, página inicial">
       <span className="brand-icon" aria-hidden="true" />
       <span>SUS Platform</span>
-    </Link>
+    </a>
   );
 }

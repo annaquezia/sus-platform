@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRef } from "react";
 
 export function CreateStudyButton() {
@@ -28,20 +27,20 @@ export function CreateStudyButton() {
           Crie uma conta ou entre com sua conta de pesquisador.
         </p>
         <div className="create-study-options">
-          <Link
+          <a
             href="/register"
             className="button primary"
             onClick={() => dialog.current?.close()}
           >
             Criar conta
-          </Link>
-          <Link
+          </a>
+          <a
             href="/login?redirect=%2Fstudies%2Fnew"
             className="button outline"
             onClick={() => dialog.current?.close()}
           >
             Fazer login
-          </Link>
+          </a>
         </div>
         <form method="dialog">
           <button type="submit" className="button create-study-back">

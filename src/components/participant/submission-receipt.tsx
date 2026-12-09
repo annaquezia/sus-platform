@@ -16,18 +16,36 @@ export function SubmissionReceipt({ receipt }: { receipt: ResponseReceipt }) {
 
   return (
     <section
-      role="status"
-      className="flex flex-col gap-3 rounded-md border border-green-700 bg-green-50 p-4 text-green-900"
+      aria-labelledby="submission-receipt-title"
+      className="survey-receipt"
     >
-      <h2 ref={headingRef} tabIndex={-1} className="text-lg font-medium">
-        Resposta registrada
-      </h2>
-      <p>Obrigado por participar. Suas respostas foram gravadas.</p>
+      <div className="survey-receipt-heading">
+        <span className="survey-receipt-icon" aria-hidden="true">
+          ✓
+        </span>
+        <h2
+          id="submission-receipt-title"
+          ref={headingRef}
+          tabIndex={-1}
+          className="section-title"
+        >
+          Resposta registrada
+        </h2>
+      </div>
       <p>
-        Código do envio:{" "}
-        <strong className="font-mono text-base">{receipt.code}</strong>
+        <strong>Obrigado por participar!</strong> Suas respostas ajudam a equipe
+        a entender o que funciona bem e o que pode melhorar nas próximas versões
+        do projeto.
       </p>
-      <p className="text-sm">Você já pode fechar esta página.</p>
+      <p>
+        O questionário não pede nome, e-mail ou documento. A equipe consulta as
+        respostas pelo código do envio, sem esses dados de identificação.
+      </p>
+      <dl className="survey-receipt-code">
+        <dt>Código do envio</dt>
+        <dd>{receipt.code}</dd>
+      </dl>
+      <p className="survey-receipt-note">Você já pode fechar esta página.</p>
     </section>
   );
 }

@@ -135,9 +135,137 @@ export function HomeContent() {
         </div>
       </section>
 
-      <footer className="wrap site-footer">
-        <strong>SUS Platform</strong>
-        <p>Projeto acadêmico de Interação Humano-Computador · PUCPR</p>
+      <section
+        className="wrap home-accessibility"
+        id="acessibilidade"
+        aria-labelledby="home-accessibility-title"
+      >
+        <h2 id="home-accessibility-title" className="section-title">
+          Recursos de acessibilidade
+        </h2>
+        <p>
+          Use os controles no cabeçalho para escolher como ler e navegar na
+          plataforma.
+        </p>
+        <div className="home-accessibility-options">
+          <div>
+            <h3>Libras para pessoas surdas</h3>
+            <p>
+              O botão <strong>Libras</strong> abre o VLibras, um recurso
+              complementar que traduz automaticamente textos selecionados.
+            </p>
+            <p className="mt-2">
+              Na WCAG, o{" "}
+              <a href="https://www.w3.org/TR/WCAG22/#sign-language-prerecorded">
+                critério 1.2.6 (AAA)
+              </a>{" "}
+              trata de interpretação em língua de sinais para o áudio de mídia
+              pré-gravada.
+            </p>
+          </div>
+          <div>
+            <h3>Cores para pessoas com daltonismo</h3>
+            <p>
+              <strong>Cores acessíveis</strong> ativa uma paleta azul e âmbar.
+              Rótulos identificam as situações dos estudos e as opções do
+              questionário independentemente da cor.
+            </p>
+            <p className="mt-2">
+              <a href="https://www.w3.org/TR/WCAG22/#use-of-color">
+                1.4.1 Uso de cor (A)
+              </a>
+            </p>
+          </div>
+          <div>
+            <h3>Texto ampliado para baixa visão</h3>
+            <p>
+              Os botões <strong>A+</strong> e <strong>A−</strong> ajustam o
+              texto entre 100% e 200%. Nas telas estreitas, os elementos se
+              reorganizam para acomodar o texto ampliado.
+            </p>
+            <p className="mt-2">
+              <a href="https://www.w3.org/TR/WCAG22/#resize-text">
+                1.4.4 Redimensionamento de texto (AA)
+              </a>
+            </p>
+          </div>
+          <div>
+            <h3>Navegação por teclado</h3>
+            <p>
+              Use o teclado para seguir pelos controles e acompanhar o foco
+              visível ao passar de um item para outro.
+            </p>
+            <ul className="mt-2">
+              <li>
+                <a href="https://www.w3.org/TR/WCAG22/#keyboard">
+                  2.1.1 Teclado (A)
+                </a>
+              </li>
+              <li>
+                <a href="https://www.w3.org/TR/WCAG22/#focus-visible">
+                  2.4.7 Foco visível (AA)
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Atalho para o conteúdo</h3>
+            <p>
+              Ao pressionar Tab no início da página, aparece o link{" "}
+              <strong>Ir para o conteúdo</strong>. Use-o para acessar a área
+              principal sem passar pelos itens do cabeçalho.
+            </p>
+            <p className="mt-2">
+              <a href="https://www.w3.org/TR/WCAG22/#bypass-blocks">
+                2.4.1 Ignorar blocos (A)
+              </a>
+            </p>
+          </div>
+          <div>
+            <h3>Estrutura para leitores de tela</h3>
+            <p>
+              Títulos e subtítulos organizam a página em níveis. Menus, conteúdo
+              principal e grupos de respostas estão identificados na estrutura
+              da página. O questionário usa rótulos que descrevem cada opção.
+            </p>
+            <ul className="mt-2">
+              <li>
+                <a href="https://www.w3.org/TR/WCAG22/#info-and-relationships">
+                  1.3.1 Informações e relações (A)
+                </a>
+              </li>
+              <li>
+                <a href="https://www.w3.org/TR/WCAG22/#headings-and-labels">
+                  2.4.6 Títulos e rótulos (AA)
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p>
+          Os critérios acima fazem parte das{" "}
+          <a href="https://www.w3.org/TR/WCAG22/">
+            Diretrizes de Acessibilidade para Conteúdo Web (WCAG 2.2)
+          </a>
+          .
+        </p>
+      </section>
+
+      <footer className="site-footer">
+        <div className="wrap site-footer-content">
+          <div>
+            <strong>SUS Platform</strong>
+            <p>Projeto acadêmico de Interação Humano-Computador · PUCPR</p>
+          </div>
+          <div>
+            <h2>Equipe do projeto</h2>
+            <ul>
+              <li>Anna Quézia dos Santos</li>
+              <li>Helton Tessari Brandão</li>
+              <li>Luiz Fernando Brasão da Fonseca Martins</li>
+            </ul>
+          </div>
+        </div>
       </footer>
     </>
   );

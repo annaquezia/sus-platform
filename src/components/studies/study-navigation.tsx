@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { ResearcherLogout } from "@/components/layout/researcher-menu";
 import type { Study } from "@/types/studies";
 import { type StudyView, studyGroups } from "./study-views";
 
 interface StudyNavigationProps {
-  current?: StudyView | "new";
+  current?: StudyView | "new" | "about";
   onSelect?: (view: StudyView) => void;
   studies?: Study[];
 }
@@ -107,13 +108,18 @@ export function StudyNavigation({
           )}
         </div>
         <div className="study-filters">
-          <Link className="study-filter" href="/#sobre">
+          <Link
+            className="study-filter"
+            href="/studies/about"
+            aria-current={current === "about" ? "page" : undefined}
+          >
             <span className="study-nav-icon help" aria-hidden="true">
               ?
             </span>
             <span>Sobre a escala SUS</span>
           </Link>
         </div>
+        <ResearcherLogout />
       </nav>
     </aside>
   );
