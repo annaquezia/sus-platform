@@ -1,96 +1,75 @@
 # SUS Platform
 
-![Status](https://img.shields.io/badge/status-in%20development-yellow)
+![Status: development complete](https://img.shields.io/badge/status-development%20complete-brightgreen)
 ![Next.js](https://img.shields.io/badge/Next.js-black?logo=next.js)
 ![React](https://img.shields.io/badge/React-20232A?logo=react)
-![License](https://img.shields.io/badge/license-MIT-green)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-## About the Project
+[Leia em português](README.pt-BR.md)
 
-**SUS Platform** is a web application developed as an academic project for the **Human-Computer Interaction (HCI)** course within the Master's program at the Pontifical Catholic University of Paraná (PUCPR), Brazil.
+## About the project
 
-The project aims to provide researchers with a tool to conduct usability evaluation studies using the **System Usability Scale (SUS)**.
+**SUS Platform** is a web application for running usability studies with the **System Usability Scale (SUS)**. It was developed for the Human-Computer Interaction (HCI) course in the Master's program at the Pontifical Catholic University of Paraná (PUCPR), Brazil, in 2026.
 
-The platform seeks to centralize and automate the entire evaluation process, from study creation and response collection to score calculation, data analysis, visualization, and export.
+The academic development is complete. The platform supports the full study workflow, from creating a draft and sharing a questionnaire to collecting responses, calculating scores, and exporting the results.
 
-## Objectives
+## Features
 
-- Facilitate the creation and management of usability studies;
-- Digitize the administration of the SUS questionnaire;
-- Automate response collection and storage;
-- Ensure accurate score calculation according to the instrument's protocol;
-- Support the analysis and interpretation of results;
-- Promote accessibility, usability, and reproducibility in usability evaluations.
+| Area | What the platform supports |
+| --- | --- |
+| Study management | Register and sign in as a researcher, create and edit drafts, filter studies by status, publish a shareable link, and close data collection. |
+| Public questionnaire | Read the instructions, confirm agreement, and answer the ten SUS statements. Each item has five labeled options and an explanation. The form identifies unanswered items and asks for confirmation before saving the submission. |
+| Participant privacy | The questionnaire asks for no name, email address, or identity document. Researchers can view individual answers by submission code. After submitting, participants receive a confirmation and their submission code. |
+| Results dashboard | Review the response count, mean, minimum, maximum, score distribution, and breakdown by statement. Individual responses are numbered and can be matched to their original submission codes. |
+| Data export | Download separate CSV files for the summary and individual responses, or a formatted Excel workbook with **Dashboard**, **Respostas** (Responses), and **Legenda** (Legend) sheets. |
 
-## System Usability Scale (SUS)
+Published studies accept responses while data collection is open. Closing a study stops new submissions and keeps its results available to the researcher.
 
-The System Usability Scale is an instrument developed by John Brooke to assess the perceived usability of systems, products, and services.
+## How the SUS score works
 
-The instrument consists of 10 statements rated on a five-point Likert scale. Responses are processed according to a standardized scoring protocol, resulting in a score ranging from 0 to 100.
+John Brooke developed SUS to measure **perceived usability**. Participants rate ten statements on a five-point scale after using the system under evaluation. The application converts their answers into a score from **0 to 100 SUS points**.
 
-The resulting score represents a standardized measure of perceived usability and should not be interpreted as a percentage.
+The results dashboard uses **68 points as a historical comparison benchmark**. The researcher guide, **Sobre a escala SUS**, describes the ten statements, the scoring method, and how to interpret the ranges in context. A SUS score is expressed in points.
 
-## Planned Features
+## Accessibility
 
-### Study Management
+The interface was designed with [WCAG 2.2](https://www.w3.org/TR/WCAG22/) as a reference. The home page explains how the following features relate to specific criteria:
 
-- [ ] Researcher registration
-- [ ] Study creation, editing, and management;
-- [ ] Generation of shareable participation links;
-- [ ] Opening and closing of data collection.
+- **VLibras** offers on-demand automatic translation of text into Brazilian Sign Language (Libras).
+- **Accessible colors** offers an alternative blue-and-amber palette. Status labels and questionnaire choices also convey information in text.
+- **Text size controls** let users resize text from 100% to 200%. The browser remembers the text size and color preferences.
+- **Keyboard and screen reader support** includes a skip-to-content link, visible focus, hierarchical headings, labeled options, and feedback for missing answers.
 
-### Data Collection
+## Technology stack
 
-- [ ] Digital administration of the SUS questionnaire;
-- [ ] Response validation;
-- [ ] Storage of collected data;
-- [ ] Monitoring of participant response counts.
+- **Application:** Next.js, React, TypeScript, and Tailwind CSS.
+- **Data and validation:** PostgreSQL, Drizzle ORM, Zod, and TanStack Query.
+- **Excel export:** ExcelJS.
+- **Code quality:** Biome and the Node.js test runner.
 
-### Results and Analysis
+## Getting started locally
 
-- [ ] Automatic SUS score calculation;
-- [ ] Descriptive statistics;
-- [ ] Results dashboard;
-- [ ] Interactive data visualizations;
-- [ ] Individual response analysis;
-- [ ] Data export in CSV format.
-
-## Technologies
-
-- **Next.js:** Framework for web application development;
-- **React:** Library for building user interfaces;
-- **TypeScript:** Project language, in strict mode;
-- **PostgreSQL** with **Drizzle ORM:** Database and migrations;
-- **Zod:** Validation of input data and shape of API responses;
-- **TanStack Query:** Data fetching and caching in the browser;
-- **Tailwind CSS:** Styling;
-- **Biome:** Linting and formatting.
-
-## Getting Started
-
-Prerequisites: **Node.js 22.18 or later** (24 recommended) and **Docker**, for the local PostgreSQL.
+Use **Node.js 22.18 or later** (24 recommended) and **Docker with Compose** for local PostgreSQL. From the repository root, run:
 
 ```sh
-npm install                  # dependencies
-cp .env.example .env.local   # environment variables
-npm run db:up                # PostgreSQL in Docker (port 5432)
-npm run db:migrate           # creates the tables
-npm run dev                  # http://localhost:3000
+npm ci
+cp .env.example .env.local
+npm run db:up
+npm run db:migrate
+npm run dev
 ```
 
-If port 5432 is already in use, set another one in `POSTGRES_PORT` when starting the database and adjust `DATABASE_URL` in `.env.local`.
+Open [http://localhost:3000](http://localhost:3000). If port 5432 is occupied, set `POSTGRES_PORT` when starting Docker Compose and update the port in `DATABASE_URL` in `.env.local`. Use your existing `.env.local` if the project is already configured.
 
-| Command | What it does |
+| Command | Purpose |
 | --- | --- |
-| `npm run dev` | Development server |
-| `npm run build` / `npm start` | Production build |
-| `npm test` | Tests, including the SUS scoring verification cases |
-| `npm run typecheck` | Type checking |
-| `npm run check` | Lint and format (fixes what it can) |
-| `npm run check:ci` | Lint and format, without changing files |
-| `npm run db:up` / `npm run db:down` | Starts or stops the local PostgreSQL |
-| `npm run db:generate` | Generates a migration from schema changes |
-| `npm run db:migrate` | Applies pending migrations |
+| `npm run dev` | Start the development server. |
+| `npm run build` / `npm start` | Build and run the production server. |
+| `npm test` | Run automated tests, including the SUS scoring cases. |
+| `npm run typecheck` | Check TypeScript types. |
+| `npm run check:ci` | Check formatting and lint rules. |
+| `npm run db:up` / `npm run db:down` | Start or stop local PostgreSQL. |
+| `npm run db:migrate` | Apply pending database migrations. |
 
 ## Documentation
 
@@ -98,50 +77,24 @@ The project documentation is written in Portuguese.
 
 | Document | Contents |
 | --- | --- |
-| [docs/REQUISITOS.md](docs/REQUISITOS.md) | Functional and non-functional requirements and scoring rules |
-| [docs/ARQUITETURA.md](docs/ARQUITETURA.md) | Layers, folder structure, data model and how to add a route |
-| [docs/API.md](docs/API.md) | Contract of every API route |
-| [docs/WIREFRAMES.md](docs/WIREFRAMES.md) | Screen wireframes and the routes each one consumes |
-| [docs/CALCULO_SUS.md](docs/CALCULO_SUS.md) | Core that validates answers and computes the SUS score |
-
-## Development Principles
-
-The platform is designed according to the following Human-Computer Interaction principles:
-
-- User-centered design;
-- Usability;
-- Digital accessibility;
-- Interface consistency;
-- Participant privacy;
-- Reliability of results;
-- Scientific reproducibility.
+| [Requirements](docs/REQUISITOS.md) | Functional and non-functional requirements and scoring rules. |
+| [Architecture](docs/ARQUITETURA.md) | Project layers, folder structure, and data model. |
+| [API](docs/API.md) | API routes and contracts. |
+| [Wireframes](docs/WIREFRAMES.md) | Screen wireframes and their corresponding API routes. |
+| [SUS scoring](docs/CALCULO_SUS.md) | Answer validation, scoring, and test cases. |
 
 ## Team
 
-| Team Member | GitHub |
-|---|---|
-| Member 1 | Anna Quézia dos Santos |
-| Member 2 | Helton Tessari Brandão |
-| Member 3 | Luiz Fernando Brasão da Fonseca Martins |
-
-## Academic Context
-
-- **Institution:** Pontifical Catholic University of Paraná (PUCPR)
-- **Academic Level:** Master's
-- **Course:** Human-Computer Interaction (HCI)
-- **Year:** 2026
-- **Evaluation Instrument:** System Usability Scale (SUS)
+- Anna Quézia dos Santos
+- Helton Tessari Brandão
+- Luiz Fernando Brasão da Fonseca Martins
 
 ## References
 
-BROOKE, J. SUS: A "quick and dirty" usability scale. In: JORDAN, P. W. et al. *Usability Evaluation in Industry*. London: Taylor & Francis, 1996. pp. 189–194.
-
-BANGOR, A.; KORTUM, P. T.; MILLER, J. T. An empirical evaluation of the System Usability Scale. *International Journal of Human–Computer Interaction*, vol. 24, no. 6, pp. 574–594, 2008.
+- Brooke, J. (1996). *SUS: A “quick and dirty” usability scale*. In *Usability Evaluation in Industry*, pp. 189–194. Taylor & Francis.
+- Bangor, A., Kortum, P. T., & Miller, J. T. (2008). [An empirical evaluation of the System Usability Scale](https://doi.org/10.1080/10447310802205776). *International Journal of Human–Computer Interaction*, 24(6), 574–594.
+- Lewis, J. R. (2018). [The System Usability Scale: Past, present, and future](https://doi.org/10.1080/10447318.2018.1455307). *International Journal of Human–Computer Interaction*, 34(7), 577–590.
 
 ## License
 
-This project is licensed under the MIT License. See the LICENSE file for more details.
-
----
-
-Developed for academic purposes as part of the Human-Computer Interaction (HCI) course at PUCPR.
+The project is licensed under the [MIT License](LICENSE).
