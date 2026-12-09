@@ -21,7 +21,9 @@
     "db:down": "docker compose down",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "demo:sus": "node --import tsx scripts/demo-sus.mts",
+    "test:postgres": "node --import tsx --test tests/integration/responses-postgres.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",

@@ -1,7 +1,12 @@
 import { and, asc, eq } from "drizzle-orm";
 import { SusResponse } from "@/domain/entities/sus-response.entity";
+import { StudyStatus } from "@/domain/enums/study-status.enum";
 import type { Database } from "@/server/core/database/client";
-import { type ResponseRow, responses } from "@/server/core/database/schema";
+import {
+  type ResponseRow,
+  responses,
+  studies,
+} from "@/server/core/database/schema";
 import type {
   CreateResponsePersistInput,
   IResponsesRepository,
@@ -25,30 +30,51 @@ export class DrizzleResponsesRepository implements IResponsesRepository {
 
   async createIfAbsent(
     input: CreateResponsePersistInput,
-  ): Promise<SaveResponseResult> {
-    // One INSERT is one atomic write: either the whole response (markings and
-    // score) is stored or nothing is. The unique index on
-    // (study_id, submission_id) makes concurrent retries collapse into it.
-    const [inserted] = await this.database
-      .insert(responses)
-      .values(input)
-      .onConflictDoNothing({
-        target: [responses.studyId, responses.submissionId],
-      })
-      .returning();
+  ): Promise<SaveResponseResult | null> {
+    return this.database.transaction(async (transaction) => {
+      // Closing a study updates this same row. Keep its lock until the
+      // response commits so closure and submission have one clear order.
+      const [study] = await transaction
+        .select({ status: studies.status })
+        .from(studies)
+        .where(eq(studies.id, input.studyId))
+        .limit(1)
+        .for("update");
 
-    if (inserted) {
-      return { response: toDomain(inserted), created: true };
-    }
+      if (study?.status === StudyStatus.OPEN) {
+        const [inserted] = await transaction
+          .insert(responses)
+          .values(input)
+          .onConflictDoNothing({
+            target: [responses.studyId, responses.submissionId],
+          })
+          .returning();
 
-    const existing = await this.findBySubmission(
-      input.studyId,
-      input.submissionId,
-    );
-    if (!existing) {
+        if (inserted) {
+          return { response: toDomain(inserted), created: true };
+        }
+      }
+
+      // A retry still receives its original receipt after the study closes.
+      const [existing] = await transaction
+        .select()
+        .from(responses)
+        .where(
+          and(
+            eq(responses.studyId, input.studyId),
+            eq(responses.submissionId, input.submissionId),
+          ),
+        )
+        .limit(1);
+
+      if (existing) {
+        return { response: toDomain(existing), created: false };
+      }
+      if (study?.status !== StudyStatus.OPEN) {
+        return null;
+      }
       throw new Error("Response not found after a conflicting insert.");
-    }
-    return { response: existing, created: false };
+    });
   }
 
   async findBySubmission(

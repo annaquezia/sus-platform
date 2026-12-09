@@ -1,8 +1,8 @@
 # SUS Platform — Wireframes e consumo da API
 
-Este documento reúne os wireframes das telas e mostra, para cada uma, **quais rotas da API ela consome e por qual hook**. É o ponto de partida para o trabalho de interface.
+Este documento registra a estrutura inicial das telas e mostra **quais rotas da API são consumidas e por qual hook**. Os desenhos ajudam a entender o fluxo; a aparência atual pode ser consultada na aplicação.
 
-As telas já existem no projeto como **wireframes funcionais**: navegáveis e ligadas à API de verdade, com visual provisório. O visual pode ser refeito livremente; o que deve permanecer é a ligação com os hooks.
+A interface já foi implementada sobre essa estrutura. Foram mantidos os hooks e acrescentados o painel visual, a exportação em Excel e os recursos de acessibilidade.
 
 - Contrato completo de cada rota: [API.md](./API.md)
 - Organização do código: [ARQUITETURA.md](./ARQUITETURA.md)
@@ -302,10 +302,12 @@ A mesma rota mostra duas composições, conforme a situação do estudo.
 2. Troque o JSX e as classes do componente da tela à vontade (`*-content.tsx`; em login e cadastro, `login-form.tsx` e `register-form.tsx`); preserve as chamadas aos hooks.
 3. Trate sempre os estados de uma leitura: carregando, erro e vazio. Decida pelos dados (`!consulta.data`), não por `isError`: uma atualização que falha em segundo plano não pode tirar da tela o que o usuário está preenchendo.
 4. Mostre `errorMessage(erro)` em erros gerais e `fieldError(erro, "campo")` junto de cada campo.
-5. Remova `src/components/layout/wireframe-notice.tsx` quando o visual definitivo entrar.
+5. Preserve as mensagens de carregamento, erro, confirmação e encerramento ao alterar o visual.
 6. Tokens de cor e tipografia entram em `src/app/globals.css`, com `@theme`.
 
-## 6. Pendências de conteúdo
+## 6. Estado atual
 
-- **Texto das dez afirmações SUS.** `src/lib/config/sus-questionnaire.ts` reúne os itens da [versão brasileira adotada e documentada nos requisitos](./REQUISITOS.md#versão-brasileira-do-instrumento) (BR-01).
-- **Identidade visual.** Cores, tipografia e componentes ainda não foram definidos.
+- As afirmações e a escala estão centralizadas em `src/lib/config/sus-questionnaire.ts`; a fonte e as ajudas estão descritas na [metodologia](./METODOLOGIA_SUS.md).
+- A identidade visual está implementada, incluindo a paleta alternativa e o ajuste de texto.
+- O painel exporta CSV e Excel e permite atualizar os resultados. A API completa está em [API.md](./API.md).
+- As conferências e as pendências da entrega estão em [Verificação](./VERIFICACAO.md).

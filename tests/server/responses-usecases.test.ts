@@ -22,7 +22,7 @@ const NEUTRAL_ANSWERS = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3];
 
 async function setup() {
   const studies = new InMemoryStudiesRepository();
-  const responses = new InMemoryResponsesRepository();
+  const responses = new InMemoryResponsesRepository(studies);
   const draft = await studies.create({
     researcherId: OWNER,
     title: "Avaliação do Portal do Aluno",
@@ -135,6 +135,58 @@ describe("SubmitResponseUseCase (FR-05, FR-06)", () => {
 
     assert.equal(retry.created, false);
     assert.equal(retry.response.code, first.response.code);
+    assert.equal(responses.items.length, 1);
+  });
+
+  test("rejects a new response when closure wins after the initial state read", async () => {
+    const { submitResponse, studies, responses, studyId } = await setup();
+    const save = responses.createIfAbsent.bind(responses);
+    responses.createIfAbsent = async (input) => {
+      await studies.close(studyId, new Date());
+      return save(input);
+    };
+
+    await assert.rejects(
+      () => submitResponse.execute(submission(NEUTRAL_ANSWERS)),
+      (error) =>
+        error instanceof ConflictError &&
+        error.code === ErrorCode.STUDY_NOT_ACCEPTING_RESPONSES,
+    );
+    assert.equal(responses.items.length, 0);
+  });
+
+  test("keeps the original receipt when closure wins during a retry", async () => {
+    const { submitResponse, studies, responses, studyId } = await setup();
+    const attempt = submission(NEUTRAL_ANSWERS);
+    const first = await submitResponse.execute(attempt);
+    const save = responses.createIfAbsent.bind(responses);
+    responses.createIfAbsent = async (input) => {
+      await studies.close(studyId, new Date());
+      return save(input);
+    };
+
+    const retry = await submitResponse.execute({
+      ...attempt,
+      answers: [5, 1, 5, 1, 5, 1, 5, 1, 5, 1],
+    });
+
+    assert.equal(retry.created, false);
+    assert.equal(retry.response.id, first.response.id);
+    assert.equal(retry.response.score, 50);
+    assert.equal(responses.items.length, 1);
+  });
+
+  test("simultaneous retries keep one response and the same receipt", async () => {
+    const { submitResponse, responses } = await setup();
+    const attempt = submission(NEUTRAL_ANSWERS);
+
+    const results = await Promise.all([
+      submitResponse.execute(attempt),
+      submitResponse.execute(attempt),
+    ]);
+
+    assert.equal(results.filter((result) => result.created).length, 1);
+    assert.equal(results[0].response.id, results[1].response.id);
     assert.equal(responses.items.length, 1);
   });
 

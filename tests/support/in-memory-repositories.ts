@@ -196,15 +196,23 @@ export class InMemoryStudiesRepository implements IStudiesRepository {
 export class InMemoryResponsesRepository implements IResponsesRepository {
   readonly items: SusResponse[] = [];
 
+  constructor(private readonly studies: IStudiesRepository) {}
+
   async createIfAbsent(
     input: CreateResponsePersistInput,
-  ): Promise<SaveResponseResult> {
-    const existing = await this.findBySubmission(
-      input.studyId,
-      input.submissionId,
+  ): Promise<SaveResponseResult | null> {
+    const study = await this.studies.findById(input.studyId);
+    const existing = this.items.find(
+      (item) =>
+        item.studyId === input.studyId &&
+        item.submissionId === input.submissionId,
     );
     if (existing) {
       return { response: existing, created: false };
+    }
+
+    if (!study?.isAcceptingResponses()) {
+      return null;
     }
 
     const response = new SusResponse(

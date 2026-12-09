@@ -40,3 +40,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local synthetic demonstration (includes private checkpoint)
+/.demo-sus/
+checkpoint-private.json
+checkpoint-private.json.tmp
