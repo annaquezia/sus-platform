@@ -1,6 +1,6 @@
 # SUS Platform — API
 
-Contrato das rotas em `src/app/api`. Todas respondem JSON (exceto as exportações em CSV) e ficam sob o prefixo `/api`. Os DTOs citados estão na pasta `dtos/` de cada rota; para a arquitetura, veja [ARQUITETURA.md](./ARQUITETURA.md).
+Contrato das rotas em `src/app/api`. Todas respondem JSON (exceto as exportações em CSV e Excel) e ficam sob o prefixo `/api`. Os DTOs citados estão na pasta `dtos/` de cada rota; para a arquitetura, veja [ARQUITETURA.md](./ARQUITETURA.md).
 
 ## 1. Resumo
 
@@ -20,6 +20,7 @@ Contrato das rotas em `src/app/api`. Todas respondem JSON (exceto as exportaçõ
 | `GET` | `/api/studies/:studyId/responses` | pesquisador | Resultados individuais | FR-07 |
 | `GET` | `/api/studies/:studyId/export/summary` | pesquisador | CSV agregado | FR-08 |
 | `GET` | `/api/studies/:studyId/export/responses` | pesquisador | CSV individual | FR-08 |
+| `GET` | `/api/studies/:studyId/export/workbook` | pesquisador | Planilha Excel com resumo, respostas e legenda | Complemento ao FR-08 |
 | `GET` | `/api/public/studies/:slug` | público | Apresentação do estudo | FR-03 |
 | `POST` | `/api/public/studies/:slug/responses` | público | Envia o questionário | FR-05, FR-06 |
 | `GET` | `/api/health` | público | Verificação de disponibilidade | — |
@@ -197,7 +198,7 @@ Resposta `200`: o estudo. Erros: `400 VALIDATION_ERROR` (o identificador não é
 
 ## 6. Resultados
 
-Erros das quatro rotas desta seção: `400 VALIDATION_ERROR` (o identificador não é um UUID) e `404 NOT_FOUND`.
+Erros das rotas desta seção: `400 VALIDATION_ERROR` (o identificador não é um UUID) e `404 NOT_FOUND`.
 
 ### `GET /api/studies/:studyId/results`
 
@@ -233,7 +234,7 @@ Resposta `200`, da mais antiga para a mais recente:
 }
 ```
 
-`answers` traz as dez marcações na ordem do questionário (`answers[0]` é a afirmação 1). Nenhum dado do participante é coletado: a resposta é identificada apenas por `code`.
+`answers` traz as dez marcações na ordem do questionário (`answers[0]` é a afirmação 1). Não são pedidos identificadores pessoais do participante; a resposta é identificada por `code`.
 
 ### Exportação em CSV
 
@@ -259,6 +260,14 @@ total,media,minimo,maximo
 ```
 
 Sem respostas, o arquivo agregado traz `0,,,`. No front, use as URLs como `href` de um `<a download>`: o navegador envia o cookie e salva o arquivo.
+
+### Exportação em Excel
+
+`GET /api/studies/:studyId/export/workbook` gera `sus-<publicSlug>-resultados.xlsx` (usa o identificador se o estudo ainda for rascunho). Requer a mesma sessão e autorização das outras exportações.
+
+A planilha contém as abas **Dashboard**, **Respostas** e **Legenda**. A aba de respostas traz número, código, dez marcações e escore; os percentuais do Dashboard representam a frequência de respostas por faixa. Os escores continuam em pontos SUS.
+
+Resposta `200` com `Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` e `Content-Disposition: attachment`. O arquivo é gerado em memória, sem receber planilhas do participante.
 
 ## 7. Participante
 
@@ -309,6 +318,8 @@ DTO: [`responses/dtos/submit-response.dto.ts`](../src/app/api/public/studies/%5B
 O escore é calculado no servidor e **não é devolvido ao participante**; ele aparece apenas na área do pesquisador.
 
 **Reenvio seguro.** Se a rede falhar, repita a chamada com o mesmo `submissionId`. Tentativas repetidas ou simultâneas produzem um único registro, e vale o primeiro conteúdo gravado: um reenvio com outras marcações devolve o comprovante do registro original e não o altera.
+
+**Encerramento simultâneo.** A gravação bloqueia a linha do estudo e confere novamente se ele está aberto dentro da mesma transação. Se a gravação obtiver o bloqueio primeiro, ela termina antes do encerramento. Se o encerramento obtiver primeiro, a tentativa nova recebe `409`. Essa ordem é definida pelo banco, não pelo instante do clique. Reenvios já gravados continuam devolvendo o recibo original.
 
 **Fora de HTTPS.** `crypto.randomUUID()` só existe em contexto seguro (HTTPS ou `localhost`). `createUuid()` cobre o caso de um participante que abre o link por HTTP simples, como um celular apontado para a máquina de desenvolvimento.
 

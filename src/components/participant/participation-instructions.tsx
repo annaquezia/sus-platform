@@ -33,8 +33,8 @@ export function ParticipationInstructions() {
           </li>
           <li>
             <strong>Use a ajuda se tiver dúvida sobre uma frase.</strong> O
-            botão com ponto de interrogação ao lado da afirmação explica o que
-            ela quer dizer.
+            botão com ponto de interrogação ao lado da afirmação traz uma
+            orientação escrita pela equipe.
           </li>
           <li>
             <strong>Revise as dez respostas antes de enviar.</strong> Você pode

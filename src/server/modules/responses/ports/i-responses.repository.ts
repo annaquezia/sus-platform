@@ -16,13 +16,16 @@ export interface SaveResponseResult {
 
 export interface IResponsesRepository {
   /**
-   * Stores the markings and the score in a single atomic write (NFR-06).
+   * Stores the markings and the score atomically while the study is open.
+   * Submission and study closure must be serialized: a new response cannot
+   * be stored after closure wins that ordering.
    * Idempotent per `(studyId, submissionId)`: sending the same submission
-   * again, even concurrently, returns the record stored the first time.
+   * again, even concurrently or after closure, returns the original record.
+   * Returns `null` when the study no longer accepts this new submission.
    */
   createIfAbsent(
     input: CreateResponsePersistInput,
-  ): Promise<SaveResponseResult>;
+  ): Promise<SaveResponseResult | null>;
   /** The response stored for a submission, if it was ever recorded. */
   findBySubmission(
     studyId: string,

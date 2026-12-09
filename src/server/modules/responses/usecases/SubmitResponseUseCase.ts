@@ -47,21 +47,21 @@ export class SubmitResponseUseCase {
     if (!study?.isPublished()) {
       throw new NotFoundError("Estudo não encontrado.");
     }
-    // A study closed while a submission is in flight may still let that one
-    // submission through; the next request is rejected here.
     if (!study.isAcceptingResponses()) {
       return this.replayOrReject(study.id, input.submissionId);
     }
 
     const { answers, score } = this.score(input.answers);
 
-    return this.responses.createIfAbsent({
+    const saved = await this.responses.createIfAbsent({
       studyId: study.id,
       code: this.codes.generate(RESPONSE_CODE_LENGTH),
       submissionId: input.submissionId,
       answers,
       score,
     });
+    // The repository checks again under the same lock used by closure.
+    return saved ?? this.replayOrReject(study.id, input.submissionId);
   }
 
   /**

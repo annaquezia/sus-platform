@@ -32,7 +32,7 @@ flowchart LR
 | PostgreSQL + Drizzle ORM | Persistência e migrações (NFR-02) |
 | Zod | DTOs: validação da entrada e formato da saída |
 | TanStack Query | Dados no cliente (cache, carregamento, erros) |
-| Tailwind CSS | Estilo dos wireframes |
+| Tailwind CSS | Estilo da interface |
 | Biome | Lint e formatação |
 | `node:test` + `tsx` | Testes |
 
@@ -73,7 +73,7 @@ src/
 │   │   │       ├── close/route.ts
 │   │   │       ├── responses/{dtos/,route.ts}
 │   │   │       ├── results/{dtos/,route.ts}
-│   │   │       └── export/{dtos/,responses/route.ts,summary/route.ts}
+│   │   │       └── export/{dtos/,responses/route.ts,summary/route.ts,workbook/route.ts}
 │   │   ├── public/studies/[slug]/
 │   │   │   ├── dtos/public-study.dto.ts
 │   │   │   ├── route.ts
@@ -102,7 +102,7 @@ src/
 │       └── responses/
 ├── services/api/                 # cliente HTTP do navegador
 ├── hooks/{queries,mutations}/    # TanStack Query
-├── components/                   # telas (wireframes) por funcionalidade
+├── components/                   # telas por funcionalidade
 ├── lib/                          # query-keys, config, utils
 └── types/                        # tipos do front, espelhados dos DTOs
 tests/                            # node:test; fakes em tests/support
@@ -276,7 +276,7 @@ As regras estão na entidade `Study` (`canBeEdited`, `canBePublished`, `canBeClo
 
 ## 8. Front-end
 
-As telas atuais são **wireframes funcionais**: definem estrutura, fluxo e consumo da API, com visual provisório. O que permanece quando o visual for refeito é a cadeia abaixo.
+A interface implementa o fluxo do pesquisador e do participante, com identidade visual e recursos de acessibilidade. Os [wireframes](./WIREFRAMES.md) registram a estrutura inicial. O consumo da API segue a cadeia abaixo.
 
 ```
 página (shell de servidor)  →  componente *Content ("use client")
@@ -333,12 +333,13 @@ Decisões tomadas nesta base, abertas à revisão da equipe:
 | CSV com vírgula e ponto decimal (RFC 4180) | Formato lido por R, Python e planilhas |
 | Estudo publicado não pode ser editado | Todos os participantes respondem sobre a mesma apresentação |
 | Vale o primeiro conteúdo gravado de um `submissionId` | Reenvios nunca duplicam nem alteram uma resposta já registrada |
+| Gravação e encerramento bloqueiam a mesma linha do estudo | A resposta só é inserida se o estudo estiver aberto dentro da transação; o encerramento aguarda uma gravação que já tenha obtido o bloqueio |
 
-Fora do escopo desta base:
+A [metodologia](./METODOLOGIA_SUS.md) registra a versão brasileira e a escala adotadas. As [verificações](./VERIFICACAO.md) registram os testes e seus limites.
 
-- **Texto das afirmações SUS**: `src/lib/config/sus-questionnaire.ts` reúne os itens da [versão brasileira adotada e documentada nos requisitos](./REQUISITOS.md#versão-brasileira-do-instrumento) (BR-01).
-- **Limite de requisições** nas rotas públicas e no login.
-- **Visual definitivo** das telas, com a revisão de acessibilidade (NFR-03) em leitor de tela.
-- **Paginação** das respostas individuais, se o volume passar do previsto.
-- **Implantação** (Dockerfile, variáveis de produção, proxy com `X-Forwarded-Proto`) e a medição formal do NFR-07.
-- Um envio que chega no mesmo instante do encerramento do estudo ainda pode ser aceito; o seguinte já é recusado.
+Pontos que permanecem para continuidade:
+
+- Revisão manual com leitor de tela e da tradução automática em Libras.
+- Configuração e ensaio no ambiente escolhido para a apresentação.
+- Revisão das dependências transitivas do ExcelJS antes de ampliar o uso público.
+- Limite de requisições nas rotas públicas e no login, e paginação caso o volume aumente.

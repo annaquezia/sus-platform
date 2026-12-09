@@ -24,9 +24,9 @@ O **SUS Platform** é uma aplicação web desenvolvida para a disciplina de **In
 
 ### Versão brasileira do instrumento
 
-A redação das dez afirmações segue a Tabela 1 de [Lourenço, Carmona e Lopes (2022)](https://doi.org/10.5294/aqui.2022.22.2.8), com a ordem e a polaridade usadas no cálculo global da SUS. Os rótulos de 1 e 5 seguem a descrição da escala na página 9 do artigo.
+A redação das dez afirmações segue a Tabela 1 de [Lourenço, Carmona e Lopes (2022)](https://doi.org/10.5294/aqui.2022.22.2.8), com a ordem e a polaridade usadas no cálculo global da SUS. Os rótulos de 1 e 5 seguem a descrição da escala na página 9 do artigo. Os pontos intermediários também receberam rótulos na interface para facilitar a escolha. A conferência e as decisões estão em [Metodologia SUS](./METODOLOGIA_SUS.md).
 
-A equipe mantém as explicações opcionais por afirmação, abertas pelo botão de ajuda. Elas foram escritas para a plataforma e fazem parte do protocolo de aplicação do projeto. Registre seu uso ao relatar a coleta, pois as explicações podem influenciar a interpretação dos itens. As evidências de validação publicadas para a tradução não abrangem essas ajudas.
+A equipe mantém as explicações opcionais por afirmação, abertas pelo botão de ajuda. Elas foram escritas para a plataforma e fazem parte do protocolo de aplicação do projeto. Ao relatar a coleta, informe que essas explicações estavam disponíveis, pois elas podem influenciar a interpretação dos itens. A plataforma não registra quais ajudas cada participante abriu. As evidências de validação publicadas para a tradução não abrangem essas ajudas.
 
 ### Texto padrão da página do participante
 
@@ -59,7 +59,7 @@ O questionário coleta as dez marcações da escala SUS, sem pedir nome, e-mail 
 | BR-01 | Preservar a ordem e a polaridade das dez afirmações da versão adotada. Cada item usa uma escala de 1 (discordo fortemente) a 5 (concordo fortemente). |
 | BR-02 | Aceitar exatamente um valor inteiro de 1 a 5 por item. Rejeitar respostas incompletas, itens extras ou duplicados e valores fora da escala. |
 | BR-03 | Para os itens ímpares, calcular a resposta menos 1. Para os itens pares, calcular 5 menos a resposta. Somar as dez contribuições e multiplicar o total por 2,5. |
-| BR-04 | Expressar o resultado de 0 a 100 pontos SUS, em incrementos de 2,5, sem símbolo de porcentagem. |
+| BR-04 | Expressar o escore individual de 0 a 100 pontos SUS, em incrementos de 2,5, sem símbolo de porcentagem. |
 | BR-05 | Calcular as métricas agregadas a partir de todos os escores aceitos do estudo. Arredondar a média para duas casas decimais na exibição e na exportação. Com zero respostas, mostrar total zero e média, mínimo e máximo indisponíveis. |
 | BR-06 | Vincular cada envio a um único estudo e armazenar as dez respostas originais junto com o escore calculado. |
 
