@@ -9,7 +9,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
       <a className="skip" href="#conteudo">
         Ir para o conteúdo
       </a>
-      <header className="site-header">
+      <header className="site-header public-header">
         <div className="wrap header-inner">
           <Brand />
           <nav className="public-navigation" aria-label="Navegação principal">
