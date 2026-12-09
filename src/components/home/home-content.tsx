@@ -1,3 +1,4 @@
+import { SUS_SCALE } from "@/lib/config/sus-questionnaire";
 import { CreateStudyButton } from "./create-study-button";
 
 const reference =
@@ -60,7 +61,8 @@ export function HomeContent() {
                 questionário criado por John Brooke para medir a usabilidade
                 percebida. Depois de usar um site, aplicativo ou outro sistema,
                 cada participante responde a dez afirmações em uma escala de 1 a
-                5, de “discordo totalmente” a “concordo totalmente”.
+                5, de “{SUS_SCALE[0].label.toLowerCase()}” a “
+                {SUS_SCALE[4].label.toLowerCase()}”.
               </p>
               <p>
                 As afirmações abordam aspectos como facilidade de uso,
@@ -102,7 +104,8 @@ export function HomeContent() {
                   <strong>1 a 5</strong> por afirmação
                 </dt>
                 <dd>
-                  De “discordo totalmente” a “concordo totalmente”.
+                  De “{SUS_SCALE[0].label.toLowerCase()}” a “
+                  {SUS_SCALE[4].label.toLowerCase()}”.
                   <span
                     className="metric-graphic metric-options"
                     aria-hidden="true"

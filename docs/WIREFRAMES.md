@@ -250,7 +250,7 @@ A mesma rota mostra duas composições, conforme a situação do estudo.
 
 - **Sem login.** O participante não tem conta e a tela não pede nome, e-mail ou documento (NFR-05).
 - **Apresentação (FR-03):** título, sistema avaliado e descrição do estudo, seguidos do texto padrão de participação. O texto padrão é fixo e igual para todos os estudos.
-- **Questionário (FR-04):** as dez afirmações na ordem do instrumento, cinco opções por item, rótulos nos extremos (“Discordo totalmente” e “Concordo totalmente”) e **nenhuma opção pré-selecionada**.
+- **Questionário (FR-04):** as dez afirmações na ordem do instrumento, cinco opções por item, rótulos nos extremos (“Discordo fortemente” e “Concordo fortemente”) e **nenhuma opção pré-selecionada**.
 - **Envio (FR-05):** o corpo leva `submissionId` e `answers` (dez números, na ordem das afirmações).
   - `submissionId` é gerado uma vez por tentativa com `createUuid()` (`src/lib/utils/uuid.ts`) e **reutilizado em cada reenvio**. Assim, repetir o envio depois de uma falha de rede não duplica a resposta. Para o servidor, vale o primeiro conteúdo gravado com aquele identificador.
 - **Validação na tela:** se faltar resposta, mostre o resumo de erros, marque as afirmações pendentes e leve o foco ao resumo. Cada item do resumo é um link para a primeira opção da afirmação.

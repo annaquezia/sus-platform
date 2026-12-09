@@ -1,5 +1,6 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState } from "react";
 import { LoadingState } from "@/components/layout/loading-state";
@@ -16,7 +17,9 @@ import { Alert } from "@/components/ui/alert";
 import { Button, buttonClassName } from "@/components/ui/button";
 import { summarizeSusScores } from "@/domain/sus-summary";
 import { useStudy, useStudyResponses, useStudyResults } from "@/hooks/queries";
+import { studyKeys } from "@/lib/query-keys";
 import { errorMessage, exportUrls } from "@/services/api";
+import type { StudyList } from "@/types/studies";
 
 /**
  * Wireframe — results dashboard of a study (FR-07, FR-08).
@@ -37,6 +40,7 @@ export function StudyResultsContent({ studyId }: { studyId: string }) {
 }
 
 function StudyResultsPanel({ studyId }: { studyId: string }) {
+  const queryClient = useQueryClient();
   const study = useStudy(studyId);
   const results = useStudyResults(studyId);
   const responses = useStudyResponses(studyId);
@@ -51,9 +55,35 @@ function StudyResultsPanel({ studyId }: { studyId: string }) {
       results.refetch({ throwOnError: true }),
       responses.refetch({ throwOnError: true }),
     ]);
-    setRefresh(
-      updates.every(({ status }) => status === "fulfilled") ? "done" : "failed",
-    );
+    if (updates.some(({ status }) => status === "rejected")) {
+      setRefresh("failed");
+      return;
+    }
+
+    try {
+      // Read the study after the results so the detail count includes the
+      // submissions that were just shown on the dashboard.
+      const { data: updatedStudy } = await study.refetch({
+        throwOnError: true,
+      });
+      if (updatedStudy) {
+        queryClient.setQueryData<StudyList>(
+          studyKeys.list,
+          (current) =>
+            current && {
+              ...current,
+              data: current.data.map((item) =>
+                item.id === studyId
+                  ? { ...item, responseCount: updatedStudy.responseCount }
+                  : item,
+              ),
+            },
+        );
+      }
+      setRefresh("done");
+    } catch {
+      setRefresh("failed");
+    }
   }
 
   // Decide by the data, not by the error flag: once the dashboard is on

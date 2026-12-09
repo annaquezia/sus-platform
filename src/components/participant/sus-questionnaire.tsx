@@ -193,8 +193,8 @@ export function SusQuestionnaire({ slug, onSubmitted }: SusQuestionnaireProps) {
     <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
       <h2 className="text-lg font-medium">Questionário</h2>
       <p className="text-sm text-neutral-700">
-        Para cada afirmação, escolha de 1 (discordo totalmente) a 5 (concordo
-        totalmente).
+        Para cada afirmação, escolha de 1 ({SUS_SCALE[0].label.toLowerCase()}) a
+        5 ({SUS_SCALE[4].label.toLowerCase()}).
       </p>
       <p role="status" className="survey-progress">
         {answers.filter((answer) => answer !== null).length} de{" "}
