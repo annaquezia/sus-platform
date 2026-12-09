@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Script from "next/script";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 
 const themeKey = "sus-color-theme";
 const textSizeKey = "sus-text-size";
@@ -33,6 +33,14 @@ function applyTheme(enabled: boolean) {
 }
 
 export function AccessibilityControls({ allowLibras = false }) {
+  return (
+    <Suspense fallback={null}>
+      <AccessibilityPreferences allowLibras={allowLibras} />
+    </Suspense>
+  );
+}
+
+function AccessibilityPreferences({ allowLibras }: { allowLibras: boolean }) {
   const pathname = usePathname();
   const showLibras =
     allowLibras &&
