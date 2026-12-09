@@ -1,17 +1,17 @@
 # SUS Platform
 
-![Status: final verification](https://img.shields.io/badge/status-final%20verification-blue)
+![Status: development complete](https://img.shields.io/badge/status-complete-green)
 ![Next.js](https://img.shields.io/badge/Next.js-black?logo=next.js)
 ![React](https://img.shields.io/badge/React-20232A?logo=react)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-[Leia em português](README.pt-BR.md)
+[Open the live demo](https://sus-platform.vercel.app/) · [Leia em português](README.pt-BR.md)
 
 ## About the project
 
 **SUS Platform** is a web application for running usability studies with the **System Usability Scale (SUS)**. It was developed for the Human-Computer Interaction (HCI) course in the Master's program at the Pontifical Catholic University of Paraná (PUCPR), Brazil, in 2026.
 
-The main workflow is implemented and undergoing final verification for the presentation. The platform supports the full study workflow, from creating a draft and sharing a questionnaire to collecting responses, calculating scores, and exporting the results.
+Development for the academic project is complete. The platform supports study creation, response collection, scoring, and results export. The demo runs on Vercel with a Neon PostgreSQL database separate from the local environment. Verification on the deployed application covered registration, study publication, 100 synthetic submissions, and CSV and Excel exports.
 
 ## Features
 
@@ -23,7 +23,7 @@ The main workflow is implemented and undergoing final verification for the prese
 | Results dashboard | Review the response count, mean, minimum, maximum, score distribution, and breakdown by statement. Individual responses are numbered and can be matched to their original submission codes. |
 | Data export | Download separate CSV files for the summary and individual responses, or a formatted Excel workbook with **Dashboard**, **Respostas** (Responses), and **Legenda** (Legend) sheets. |
 
-Published studies accept responses while data collection is open. Closing a study stops new submissions and keeps its results available to the researcher.
+Published studies accept responses while data collection is open. Closing a study stops new submissions and keeps its results available to the researcher. Retrying a previously recorded submission returns its original submission code.
 
 ## How the SUS score works
 
@@ -31,7 +31,7 @@ John Brooke developed SUS to measure **perceived usability**. Participants rate 
 
 The ten items follow the Brazilian Portuguese version by Lourenço, Carmona, and Lopes (2022). The endpoints are **1 — Discordo fortemente** and **5 — Concordo fortemente**. Optional explanations were written by the team; the published validation of the translation does not cover these explanations. See the [adopted methodology](docs/METODOLOGIA_SUS.md).
 
-The results dashboard uses **68 points as a historical comparison benchmark**. The researcher guide, **Sobre a escala SUS**, describes the ten statements, the scoring method, and how to interpret the ranges in context. A SUS score is expressed in points.
+The results dashboard uses **68 points as a historical comparison benchmark**. The researcher guide, **Sobre a escala SUS**, describes the ten statements, the scoring method, and how to interpret the ranges in context. To calculate the score, subtract 1 from each odd-numbered answer and subtract each even-numbered answer from 5. Add the ten contributions and multiply by 2.5. For example, selecting 5 for every item yields **50 SUS points**.
 
 ## Accessibility
 
@@ -42,7 +42,7 @@ The interface was designed with [WCAG 2.2](https://www.w3.org/TR/WCAG22/) as a r
 - **Text size controls** let users resize text from 100% to 200%. The browser remembers the text size and color preferences.
 - **Keyboard and screen reader support** includes a skip-to-content link, visible focus, hierarchical headings, labeled options, and feedback for missing answers.
 
-Keyboard, contrast, and text enlargement checks are recorded in the [verification notes](docs/VERIFICACAO.md). Manual review with a screen reader and of automatic Libras translation remains pending.
+Keyboard, contrast, and text enlargement checks are recorded in the [verification notes](docs/VERIFICACAO.md). The team also tried screen reader navigation and the Libras feature.
 
 ## Technology stack
 
@@ -89,7 +89,7 @@ The project documentation is written in Portuguese.
 | [SUS scoring](docs/CALCULO_SUS.md) | Answer validation, scoring, and test cases. |
 | [SUS methodology](docs/METODOLOGIA_SUS.md) | Instrument version, labels, explanations, and interpretation limits. |
 | [Demonstration](docs/DEMONSTRACAO.md) | Generate 100 synthetic submissions and rehearse the presentation. |
-| [Verification](docs/VERIFICACAO.md) | Completed checks and remaining delivery tasks. |
+| [Verification](docs/VERIFICACAO.md) | Test results and dependency review notes. |
 
 ## Team
 

@@ -1,17 +1,17 @@
 # SUS Platform
 
-![Status: validação final](https://img.shields.io/badge/status-valida%C3%A7%C3%A3o%20final-blue)
+![Status: desenvolvimento concluído](https://img.shields.io/badge/status-conclu%C3%ADdo-green)
 ![Next.js](https://img.shields.io/badge/Next.js-black?logo=next.js)
 ![React](https://img.shields.io/badge/React-20232A?logo=react)
 ![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
-[Read in English](README.md)
+[Acessar a demonstração](https://sus-platform.vercel.app/) · [Read in English](README.md)
 
 ## Sobre o projeto
 
 A **SUS Platform** é uma aplicação web para conduzir estudos de usabilidade com a **System Usability Scale (SUS)**. O projeto foi desenvolvido em 2026 para a disciplina de Interação Humano-Computador (IHC) do mestrado da Pontifícia Universidade Católica do Paraná (PUCPR).
 
-O fluxo principal está implementado e em validação final para a apresentação. A plataforma reúne o fluxo de avaliação, da criação do rascunho e do compartilhamento do questionário à coleta de respostas, ao cálculo dos escores e à exportação dos resultados.
+O desenvolvimento da entrega acadêmica foi concluído. A plataforma reúne a criação de estudos, a coleta de respostas, o cálculo dos escores e a exportação dos resultados. A demonstração está publicada no Vercel e usa um banco PostgreSQL no Neon, separado do ambiente local. No ambiente publicado, foram conferidos o cadastro, a publicação de um estudo, o envio de 100 respostas fictícias e a exportação em CSV e Excel.
 
 ## Funcionalidades
 
@@ -23,7 +23,7 @@ O fluxo principal está implementado e em validação final para a apresentaçã
 | Painel de resultados | Consultar o total de respostas, a média, o menor e o maior escore, a distribuição dos escores e a análise por afirmação. As respostas individuais são numeradas e permitem consultar o código original do envio. |
 | Exportação de dados | Baixar CSVs separados para o resumo e as respostas individuais ou uma planilha Excel formatada com as abas **Dashboard**, **Respostas** e **Legenda**. |
 
-Estudos publicados aceitam respostas enquanto a coleta está em aberto. O encerramento bloqueia novos envios e preserva os resultados para consulta pela equipe de pesquisa.
+Estudos publicados aceitam respostas enquanto a coleta está em aberto. O encerramento bloqueia novos envios e preserva os resultados para consulta pela equipe de pesquisa. Se uma tentativa já registrada for reenviada, a plataforma recupera o código original do envio.
 
 ## Como funciona a escala SUS
 
@@ -31,7 +31,7 @@ John Brooke desenvolveu a SUS para medir a **usabilidade percebida**. Depois de 
 
 Os dez itens seguem a versão brasileira de Lourenço, Carmona e Lopes (2022). Os extremos são **1 — Discordo fortemente** e **5 — Concordo fortemente**. As ajudas opcionais foram escritas pela equipe; a validação publicada da tradução não abrange essas explicações. Veja a [metodologia adotada](docs/METODOLOGIA_SUS.md).
 
-O painel usa **68 pontos como referência histórica de comparação**. A página **Sobre a escala SUS**, dentro da área do pesquisador, apresenta as dez afirmações, o método de cálculo e as faixas de interpretação. O escore é expresso em pontos.
+O painel usa **68 pontos como referência histórica de comparação**. A página **Sobre a escala SUS**, dentro da área do pesquisador, apresenta as dez afirmações, o método de cálculo e as faixas de interpretação. Para calcular o escore, subtraia 1 da resposta nos itens ímpares e subtraia a resposta de 5 nos itens pares. Some as dez contribuições e multiplique por 2,5. Por exemplo, marcar 5 em todos os itens resulta em **50 pontos SUS**.
 
 ## Acessibilidade
 
@@ -42,7 +42,7 @@ O projeto adota a [WCAG 2.2](https://www.w3.org/TR/WCAG22/) como referência de 
 - **Ajuste do tamanho do texto** permite ampliar a leitura de 100% a 200%. O navegador guarda as preferências de tamanho e cor.
 - **Navegação por teclado e leitor de tela** conta com o atalho **Ir para o conteúdo**, foco visível, títulos em ordem hierárquica, opções rotuladas e avisos de respostas pendentes.
 
-As verificações de teclado, contraste e ampliação estão registradas em [Verificação da entrega](docs/VERIFICACAO.md). A revisão manual com leitor de tela e da tradução automática em Libras ainda precisa ser feita.
+As verificações de teclado, contraste e ampliação estão registradas em [Verificação da entrega](docs/VERIFICACAO.md). A equipe também experimentou a navegação com leitor de tela e o recurso de Libras.
 
 ## Tecnologias
 
@@ -87,7 +87,7 @@ Acesse [http://localhost:3000](http://localhost:3000). Se a porta 5432 estiver o
 | [Cálculo SUS](docs/CALCULO_SUS.md) | Validação das respostas, cálculo do escore e casos de teste. |
 | [Metodologia SUS](docs/METODOLOGIA_SUS.md) | Versão, escala, ajudas e limites da interpretação. |
 | [Demonstração](docs/DEMONSTRACAO.md) | Preparação dos 100 envios sintéticos e roteiro de apresentação. |
-| [Verificação](docs/VERIFICACAO.md) | Conferências realizadas e pendências da entrega. |
+| [Verificação](docs/VERIFICACAO.md) | Resultados dos testes e registro da revisão de dependências. |
 
 ## Equipe
 
