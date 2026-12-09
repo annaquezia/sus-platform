@@ -2224,28 +2224,28 @@ dialog p {
   display: none;
 }
 
-.site-header:has(+ main .hero) .header-inner {
+.site-header:has(+ main :is(.hero, .survey-page)) .header-inner {
   padding-block: 0.7rem;
   gap: 0.45rem 1rem;
 }
 
-.site-header:has(+ main .hero) .public-navigation {
+.site-header:has(+ main :is(.hero, .survey-page)) .public-navigation {
   gap: clamp(0.4rem, 2vw, 1rem);
   flex-wrap: wrap;
 }
 
-.site-header:has(+ main .hero) .public-about {
+.site-header:has(+ main :is(.hero, .survey-page)) .public-about {
   padding-inline: 0.6rem;
   border-radius: 0.6rem;
   color: var(--accent);
 }
 
-.site-header:has(+ main .hero) .public-about:hover {
+.site-header:has(+ main :is(.hero, .survey-page)) .public-about:hover {
   background: var(--method-background);
   text-decoration: underline;
 }
 
-.site-header:has(+ main .hero) .public-login {
+.site-header:has(+ main :is(.hero, .survey-page)) .public-login {
   gap: 0.6rem;
   padding: 0.35rem 0.95rem;
   border-radius: 999px;
@@ -2253,17 +2253,17 @@ dialog p {
   color: var(--white);
 }
 
-.site-header:has(+ main .hero) .public-login-arrow {
+.site-header:has(+ main :is(.hero, .survey-page)) .public-login-arrow {
   display: inline;
 }
 
-.site-header:has(+ main .hero) > .accessibility-bar {
+.site-header:has(+ main :is(.hero, .survey-page)) > .accessibility-bar {
   border-top: 1px solid var(--method-background);
   padding-block: 0.3rem;
 }
 
 @media (max-width: 625px) {
-  .site-header:has(+ main .hero) .accessibility-controls {
+  .site-header:has(+ main :is(.hero, .survey-page)) .accessibility-controls {
     justify-content: start;
   }
 }
