@@ -18,10 +18,11 @@ export function listStudyResponses(
 }
 
 /**
- * URLs of the CSV downloads (FR-08). Use them as the `href` of a plain
+ * URLs of the results downloads (FR-08). Use them as the `href` of a plain
  * `<a download>`: the browser sends the session cookie and saves the file.
  */
 export const exportUrls = {
+  workbook: (studyId: string) => `/api${studyPath(studyId)}/export/workbook`,
   /** GET /api/studies/:studyId/export/responses */
   responses: (studyId: string) => `/api${studyPath(studyId)}/export/responses`,
   /** GET /api/studies/:studyId/export/summary */

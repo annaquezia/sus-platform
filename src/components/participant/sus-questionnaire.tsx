@@ -5,10 +5,22 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { useSubmitResponse } from "@/hooks/mutations";
 import { SUS_SCALE, SUS_STATEMENTS } from "@/lib/config/sus-questionnaire";
-import { cn } from "@/lib/utils/cn";
 import { createUuid } from "@/lib/utils/uuid";
 import { errorMessage } from "@/services/api";
 import type { ResponseReceipt } from "@/types/public-studies";
+
+const explanations = [
+  "Pense se você escolheria usar este sistema novamente quando precisasse realizar tarefas parecidas.",
+  "Considere se o sistema exigiu etapas ou esforço além do que você esperava para realizar as tarefas.",
+  "Avalie o quão fácil ou difícil foi entender como usar o sistema para realizar as tarefas.",
+  "Pense se você conseguiria usar o sistema por conta própria ou se precisaria de ajuda técnica.",
+  "Considere como as funções se encaixaram durante o uso, por exemplo, ao passar de uma etapa para outra.",
+  "Pense se telas ou ações semelhantes seguiram os mesmos padrões de funcionamento.",
+  "Com base na sua experiência, estime como seria para alguém começar a usar o sistema.",
+  "Considere quanto esforço foi necessário para navegar e concluir as tarefas.",
+  "Pense no quanto se sentiu à vontade para tomar decisões e realizar ações no sistema.",
+  "Considere o que precisou entender ou aprender antes de começar a usar o sistema.",
+];
 
 type Answers = Array<number | null>;
 
@@ -32,57 +44,63 @@ function SusItem({
   isMissing,
   onAnswer,
 }: SusItemProps) {
+  const [helpOpen, setHelpOpen] = useState(false);
+  const helpId = `q${number}-help`;
   const errorId = `q${number}-error`;
 
   return (
     <fieldset
       id={`q${number}`}
+      aria-labelledby={`q${number}-statement`}
+      aria-invalid={isMissing || undefined}
       aria-describedby={isMissing ? errorId : undefined}
-      className={cn(
-        "flex flex-col gap-3 rounded-md border bg-white p-4",
-        isMissing ? "border-red-700" : "border-neutral-300",
-      )}
+      className="survey-question"
     >
-      <legend className="px-1 font-medium">
-        {number}. {statement}
-      </legend>
-
-      <div className="grid grid-cols-5 gap-2">
-        {SUS_SCALE.map((option) => (
-          <label
-            key={option.value}
-            className="flex min-h-11 cursor-pointer flex-col items-center justify-center gap-1 rounded-md border border-neutral-400 p-2 has-checked:border-neutral-900 has-checked:bg-neutral-200 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-700"
+      <legend>
+        <span className="survey-question-heading">
+          <span id={`q${number}-statement`}>
+            {number}. {statement}
+          </span>
+          <button
+            type="button"
+            className="survey-help-button"
+            aria-label={`Ajuda sobre a afirmação ${number}`}
+            aria-expanded={helpOpen}
+            aria-controls={helpId}
+            onClick={() => setHelpOpen(!helpOpen)}
           >
+            <span aria-hidden="true">?</span>
+          </button>
+        </span>
+      </legend>
+      <p id={helpId} className="survey-help-text" hidden={!helpOpen}>
+        {explanations[number - 1]}
+      </p>
+
+      <div className="survey-options">
+        {SUS_SCALE.map((option) => (
+          <label key={option.value}>
             <input
               type="radio"
               id={`q${number}-option-${option.value}`}
               name={`q${number}`}
               value={option.value}
+              aria-label={`${option.value} — ${option.label}`}
               checked={answer === option.value}
               onChange={() => onAnswer(option.value)}
             />
-            <span aria-hidden={option.label ? true : undefined}>
+            <span className="survey-option-number" aria-hidden="true">
               {option.value}
             </span>
-            {option.label && (
-              <span className="sr-only">
-                {option.value} — {option.label}
-              </span>
-            )}
+            <span className="survey-option-label" aria-hidden="true">
+              {option.label}
+            </span>
           </label>
         ))}
       </div>
 
-      <div
-        aria-hidden="true"
-        className="flex justify-between gap-4 text-xs text-neutral-700"
-      >
-        <span>1 — {SUS_SCALE[0].label}</span>
-        <span className="text-right">5 — {SUS_SCALE[4].label}</span>
-      </div>
-
       {isMissing && (
-        <p id={errorId} className="text-sm text-red-700">
+        <p id={errorId} className="survey-field-error">
           Escolha uma opção de 1 a 5 para a afirmação {number}.
         </p>
       )}
@@ -119,7 +137,8 @@ export function SusQuestionnaire({ slug, onSubmitted }: SusQuestionnaireProps) {
 
   const isStillMissing = (number: number) =>
     reportedMissing.includes(number) && answers[number - 1] === null;
-  const showSummary = reportedMissing.some(isStillMissing);
+  const remaining = reportedMissing.filter(isStillMissing);
+  const showSummary = remaining.length > 0;
 
   function handleAnswer(index: number, value: number) {
     setAnswers(answers.map((answer, i) => (i === index ? value : answer)));
@@ -154,6 +173,10 @@ export function SusQuestionnaire({ slug, onSubmitted }: SusQuestionnaireProps) {
         Para cada afirmação, escolha de 1 (discordo totalmente) a 5 (concordo
         totalmente).
       </p>
+      <p role="status" className="survey-progress">
+        {answers.filter((answer) => answer !== null).length} de{" "}
+        {SUS_STATEMENTS.length} respondidas
+      </p>
 
       {showSummary && (
         <div
@@ -163,11 +186,11 @@ export function SusQuestionnaire({ slug, onSubmitted }: SusQuestionnaireProps) {
           className="rounded-md border border-red-700 bg-red-50 px-4 py-3 text-sm text-red-900"
         >
           <p className="font-medium">
-            Faltam respostas para {reportedMissing.length}{" "}
-            {reportedMissing.length === 1 ? "afirmação" : "afirmações"}:
+            Faltam respostas para {remaining.length}{" "}
+            {remaining.length === 1 ? "afirmação" : "afirmações"}:
           </p>
           <ul className="flex flex-wrap gap-x-3">
-            {reportedMissing.map((number) => (
+            {remaining.map((number) => (
               <li key={number}>
                 {/* The first option of the group: the link lands on a control. */}
                 <a href={`#q${number}-option-1`} className="underline">

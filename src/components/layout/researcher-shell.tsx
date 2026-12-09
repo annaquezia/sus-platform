@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { type ReactNode, Suspense } from "react";
 import { ResearcherMenu } from "@/components/layout/researcher-menu";
-import { WireframeNotice } from "@/components/layout/wireframe-notice";
+import { Brand } from "./brand";
 
 /**
  * Wireframe — chrome of the researcher area: top bar and content column.
@@ -10,26 +9,25 @@ import { WireframeNotice } from "@/components/layout/wireframe-notice";
  */
 export function ResearcherShell({ children }: { children: ReactNode }) {
   return (
-    <>
-      <WireframeNotice />
-      <header className="border-b border-neutral-300 bg-white">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <nav aria-label="Principal" className="flex items-center gap-6">
-            <Link href="/studies" className="font-semibold">
-              SUS Platform
-            </Link>
-            <Link href="/studies" className="text-sm underline">
-              Estudos
-            </Link>
-          </nav>
+    <div className="researcher-shell">
+      <a className="skip" href="#conteudo">
+        Ir para o conteúdo
+      </a>
+      <header className="site-header study-header">
+        <div className="wrap header-inner">
+          <Brand href="/studies" />
           <Suspense fallback={null}>
             <ResearcherMenu />
           </Suspense>
         </div>
       </header>
-      <main className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-8">
+      <main
+        id="conteudo"
+        tabIndex={-1}
+        className="researcher-main wrap flex flex-col gap-6 py-8 sm:py-14"
+      >
         {children}
       </main>
-    </>
+    </div>
   );
 }

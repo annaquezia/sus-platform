@@ -8,6 +8,7 @@ import { TextField } from "@/components/ui/field";
 import { useLogin, useRegister } from "@/hooks/mutations";
 import { LOGIN_PATH, RESEARCHER_HOME } from "@/lib/config/auth";
 import { errorMessage, fieldError } from "@/services/api";
+import { PasswordField } from "./password-field";
 
 /**
  * Wireframe — researcher registration. Consumes `POST /api/auth/register`
@@ -44,8 +45,12 @@ export function RegisterForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
-      <h1 className="text-2xl font-semibold">Criar conta de pesquisador</h1>
+    <form
+      onSubmit={handleSubmit}
+      className="access-panel flex flex-col gap-4"
+      noValidate
+    >
+      <h2 className="section-title">Crie sua conta</h2>
 
       {error && <Alert tone="error">{errorMessage(error)}</Alert>}
 
@@ -68,9 +73,7 @@ export function RegisterForm() {
         error={fieldError(error, "email")}
         required
       />
-      <TextField
-        label="Senha"
-        type="password"
+      <PasswordField
         name="password"
         autoComplete="new-password"
         hint="Use ao menos 8 caracteres."

@@ -1,12 +1,25 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
-import { WireframeNotice } from "@/components/layout/wireframe-notice";
+import { Brand } from "./brand";
 
-/** Wireframe — single centered column used by the public pages. */
 export function PublicShell({ children }: { children: ReactNode }) {
   return (
     <>
-      <WireframeNotice />
-      <main className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-8">
+      <a className="skip" href="#conteudo">
+        Ir para o conteúdo
+      </a>
+      <header className="site-header">
+        <div className="wrap header-inner">
+          <Brand />
+          <nav className="public-navigation" aria-label="Navegação principal">
+            <Link href="/#sobre">Sobre o SUS</Link>
+            <Link href="/login" className="button outline">
+              Entrar
+            </Link>
+          </nav>
+        </div>
+      </header>
+      <main id="conteudo" tabIndex={-1}>
         {children}
       </main>
     </>

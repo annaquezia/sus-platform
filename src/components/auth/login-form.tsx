@@ -9,6 +9,7 @@ import { TextField } from "@/components/ui/field";
 import { useLogin } from "@/hooks/mutations";
 import { RESEARCHER_HOME } from "@/lib/config/auth";
 import { errorMessage, fieldError } from "@/services/api";
+import { PasswordField } from "./password-field";
 
 /** Only paths inside the researcher area are accepted as a return address. */
 function resolveRedirect(target: string | null): string {
@@ -37,8 +38,12 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
-      <h1 className="text-2xl font-semibold">Entrar</h1>
+    <form
+      onSubmit={handleSubmit}
+      className="access-panel flex flex-col gap-4"
+      noValidate
+    >
+      <h2 className="section-title">Entrar</h2>
 
       {searchParams.has("registered") && !login.isError && (
         <Alert tone="success">
@@ -57,9 +62,7 @@ export function LoginForm() {
         error={fieldError(login.error, "email")}
         required
       />
-      <TextField
-        label="Senha"
-        type="password"
+      <PasswordField
         name="password"
         autoComplete="current-password"
         value={password}

@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import { LoadingState } from "@/components/layout/loading-state";
-import { PageHeader } from "@/components/layout/page-header";
 import { StaleDataNotice } from "@/components/layout/stale-data-notice";
 import { PublicLink } from "@/components/studies/public-link";
+import { StudyAction } from "@/components/studies/study-action";
 import { StudyForm } from "@/components/studies/study-form";
 import { StudyStatusBadge } from "@/components/studies/study-status-badge";
 import { Alert } from "@/components/ui/alert";
-import { Button, buttonClassName } from "@/components/ui/button";
+import { buttonClassName } from "@/components/ui/button";
 import { StudyStatus } from "@/domain/enums/study-status.enum";
 import {
   useCloseStudy,
@@ -20,6 +20,7 @@ import { useStudy } from "@/hooks/queries";
 import { formatDateTime } from "@/lib/utils/format";
 import { errorMessage } from "@/services/api";
 import type { Study } from "@/types/studies";
+import { StudyNavigation } from "./study-navigation";
 
 /** A draft: editable, and one click away from being published. */
 function DraftSection({ study }: { study: Study }) {
@@ -30,57 +31,61 @@ function DraftSection({ study }: { study: Study }) {
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
   return (
-    <>
-      <StudyForm
-        initialValues={{
-          title: study.title,
-          systemName: study.systemName,
-          description: study.description,
-        }}
-        submitLabel="Salvar alterações"
-        isPending={updateStudy.isPending}
-        error={updateStudy.error}
-        onChange={() => setHasUnsavedChanges(true)}
-        onSubmit={(values) =>
-          updateStudy.mutate(values, {
-            onSuccess: () => setHasUnsavedChanges(false),
-          })
-        }
-      />
-      {updateStudy.isSuccess && !hasUnsavedChanges && (
-        <Alert tone="success">Rascunho salvo.</Alert>
-      )}
-
+    <div className="study-detail-grid">
+      <section
+        className="study-detail-card study-detail-editor"
+        aria-labelledby="edit-details-title"
+      >
+        <h2 id="edit-details-title">Dados do estudo</h2>
+        <StudyForm
+          initialValues={{
+            title: study.title,
+            systemName: study.systemName,
+            description: study.description,
+          }}
+          submitLabel="Salvar alterações"
+          isPending={updateStudy.isPending}
+          error={updateStudy.error}
+          onChange={() => setHasUnsavedChanges(true)}
+          onSubmit={(values) =>
+            updateStudy.mutate(values, {
+              onSuccess: () => setHasUnsavedChanges(false),
+            })
+          }
+        />
+        {updateStudy.isSuccess && !hasUnsavedChanges && (
+          <Alert tone="success">Rascunho salvo.</Alert>
+        )}
+      </section>
       <section
         aria-labelledby="publish-title"
-        className="flex flex-col gap-2 rounded-md border border-neutral-300 bg-white p-4"
+        className="study-detail-card study-collection-card"
       >
-        <h2 id="publish-title" className="font-medium">
-          Publicar estudo
-        </h2>
+        <h2 id="publish-title">Publicar estudo</h2>
         <p className="text-sm text-neutral-700">
           Ao publicar, o estudo ganha um link público e passa a aceitar
           respostas. Depois disso ele não pode mais ser editado.
         </p>
-        {publishStudy.isError && (
-          <Alert tone="error">{errorMessage(publishStudy.error)}</Alert>
-        )}
         {hasUnsavedChanges && (
           <p id="publish-blocked" className="text-sm text-red-700">
             Há alterações não salvas. Salve o rascunho antes de publicar.
           </p>
         )}
         <div>
-          <Button
-            onClick={() => publishStudy.mutate()}
-            disabled={publishStudy.isPending || hasUnsavedChanges}
-            aria-describedby={hasUnsavedChanges ? "publish-blocked" : undefined}
-          >
-            {publishStudy.isPending ? "Publicando…" : "Publicar estudo"}
-          </Button>
+          <StudyAction
+            label="Publicar estudo"
+            studyTitle={study.title}
+            description="Verifique os dados antes de publicar. O link público será liberado e os dados ficarão bloqueados para edição."
+            pending={publishStudy.isPending}
+            blocked={hasUnsavedChanges}
+            error={publishStudy.error}
+            onConfirm={(done) =>
+              publishStudy.mutate(undefined, { onSuccess: done })
+            }
+          />
         </div>
       </section>
-    </>
+    </div>
   );
 }
 
@@ -89,74 +94,74 @@ function PublishedSection({ study }: { study: Study }) {
   const closeStudy = useCloseStudy(study.id);
   const isOpen = study.status === StudyStatus.OPEN;
 
-  function handleClose() {
-    const confirmed = window.confirm(
-      "Encerrar a coleta? Novos envios serão bloqueados e as respostas já coletadas serão preservadas.",
-    );
-    if (confirmed) {
-      closeStudy.mutate();
-    }
-  }
-
   return (
-    <>
-      <dl className="grid gap-3 rounded-md border border-neutral-300 bg-white p-4 text-sm">
-        <div>
-          <dt className="font-medium">Sistema avaliado</dt>
-          <dd>{study.systemName}</dd>
-        </div>
-        <div>
-          <dt className="font-medium">Descrição</dt>
-          <dd className="whitespace-pre-line">{study.description}</dd>
-        </div>
-        {study.publishedAt && (
+    <div className="study-detail-grid">
+      <section className="study-detail-card" aria-labelledby="details-title">
+        <h2 id="details-title">Dados do estudo</h2>
+        <dl className="study-detail-data">
           <div>
-            <dt className="font-medium">Publicado em</dt>
-            <dd>{formatDateTime(study.publishedAt)}</dd>
+            <dt>Sistema avaliado</dt>
+            <dd>{study.systemName}</dd>
           </div>
-        )}
-        {study.closedAt && (
           <div>
-            <dt className="font-medium">Encerrado em</dt>
-            <dd>{formatDateTime(study.closedAt)}</dd>
+            <dt>Descrição</dt>
+            <dd className="whitespace-pre-line">{study.description}</dd>
           </div>
-        )}
-      </dl>
-
-      {study.publicSlug && <PublicLink publicSlug={study.publicSlug} />}
-
-      {isOpen ? (
-        <section
-          aria-labelledby="close-title"
-          className="flex flex-col gap-2 rounded-md border border-neutral-300 bg-white p-4"
-        >
-          <h2 id="close-title" className="font-medium">
-            Encerrar coleta
-          </h2>
-          <p className="text-sm text-neutral-700">
-            O questionário deixa de aceitar respostas. Os resultados coletados
-            continuam disponíveis.
-          </p>
-          {closeStudy.isError && (
-            <Alert tone="error">{errorMessage(closeStudy.error)}</Alert>
+          {study.publishedAt && (
+            <div>
+              <dt>Publicado em</dt>
+              <dd>
+                <time dateTime={study.publishedAt}>
+                  {formatDateTime(study.publishedAt)}
+                </time>
+              </dd>
+            </div>
           )}
-          <div>
-            <Button
-              variant="danger"
-              onClick={handleClose}
-              disabled={closeStudy.isPending}
-            >
-              {closeStudy.isPending ? "Encerrando…" : "Encerrar coleta"}
-            </Button>
-          </div>
+          {study.closedAt && (
+            <div>
+              <dt>Encerrado em</dt>
+              <dd>
+                <time dateTime={study.closedAt}>
+                  {formatDateTime(study.closedAt)}
+                </time>
+              </dd>
+            </div>
+          )}
+        </dl>
+      </section>
+
+      <div className="study-detail-side">
+        {study.publicSlug && <PublicLink publicSlug={study.publicSlug} />}
+        <section
+          className="study-detail-card study-collection-card"
+          aria-labelledby="collection-title"
+        >
+          <h2 id="collection-title">
+            {isOpen ? "Coleta em aberto" : "Coleta encerrada"}
+          </h2>
+          <p>
+            {isOpen
+              ? "O questionário está aceitando respostas. Você pode encerrar a coleta quando terminar."
+              : "O link público informa aos participantes que a coleta terminou. As respostas continuam disponíveis nos resultados."}
+          </p>
+          {isOpen && (
+            <div>
+              <StudyAction
+                label="Encerrar coleta"
+                studyTitle={study.title}
+                description="Novos envios serão bloqueados. As respostas já coletadas continuarão disponíveis."
+                pending={closeStudy.isPending}
+                error={closeStudy.error}
+                danger
+                onConfirm={(done) =>
+                  closeStudy.mutate(undefined, { onSuccess: done })
+                }
+              />
+            </div>
+          )}
         </section>
-      ) : (
-        <Alert>
-          A coleta foi encerrada. O link público informa aos participantes que o
-          estudo não aceita novas respostas.
-        </Alert>
-      )}
-    </>
+      </div>
+    </div>
   );
 }
 
@@ -168,6 +173,17 @@ function PublishedSection({ study }: { study: Study }) {
  * `POST .../publish` and `POST .../close`.
  */
 export function StudyDetailContent({ studyId }: { studyId: string }) {
+  return (
+    <div className="study-workspace">
+      <StudyNavigation />
+      <div className="study-content study-detail-content">
+        <StudyDetailPanel studyId={studyId} />
+      </div>
+    </div>
+  );
+}
+
+function StudyDetailPanel({ studyId }: { studyId: string }) {
   const study = useStudy(studyId);
 
   // Decide by the data, not by the error flag: a failed background refresh
@@ -183,20 +199,24 @@ export function StudyDetailContent({ studyId }: { studyId: string }) {
   return (
     <>
       {study.isError && <StaleDataNotice />}
-      <PageHeader
-        title={study.data.title}
-        actions={
+      <header className="study-detail-heading">
+        <div>
           <Link
-            href={`/studies/${study.data.id}/results`}
-            className={buttonClassName("secondary")}
+            className="study-detail-back"
+            href={{ pathname: "/studies", query: { visao: study.data.status } }}
           >
-            Ver resultados ({study.data.responseCount})
+            <span aria-hidden="true">← </span> Voltar à lista de estudos
           </Link>
-        }
-      />
-      <div>
-        <StudyStatusBadge status={study.data.status} />
-      </div>
+          <h1 className="section-title">{study.data.title}</h1>
+          <StudyStatusBadge status={study.data.status} />
+        </div>
+        <Link
+          href={`/studies/${study.data.id}/results`}
+          className={buttonClassName("primary")}
+        >
+          Ver resultados ({study.data.responseCount})
+        </Link>
+      </header>
 
       {study.data.status === StudyStatus.DRAFT ? (
         <DraftSection study={study.data} />
