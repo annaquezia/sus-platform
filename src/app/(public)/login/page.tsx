@@ -10,6 +10,7 @@ export const metadata: Metadata = { title: "Entrar" };
 export default function LoginPage() {
   return (
     <AuthLayout
+      variant="login"
       title="Área do pesquisador"
       description="Entre para acessar seus estudos de usabilidade."
     >
