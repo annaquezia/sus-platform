@@ -45,7 +45,7 @@ export function StudyForm({
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    onSubmit(values);
+    if (!isPending) onSubmit(values);
   }
 
   return (
@@ -58,6 +58,7 @@ export function StudyForm({
         value={values.title}
         onChange={(event) => handleChange({ title: event.target.value })}
         error={fieldError(error, "title")}
+        readOnly={isPending}
         required
       />
       <TextField
@@ -66,6 +67,7 @@ export function StudyForm({
         value={values.systemName}
         onChange={(event) => handleChange({ systemName: event.target.value })}
         error={fieldError(error, "systemName")}
+        readOnly={isPending}
         required
       />
       <TextAreaField
@@ -75,6 +77,7 @@ export function StudyForm({
         value={values.description}
         onChange={(event) => handleChange({ description: event.target.value })}
         error={fieldError(error, "description")}
+        readOnly={isPending}
         required
       />
 

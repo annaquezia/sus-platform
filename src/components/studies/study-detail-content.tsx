@@ -66,10 +66,16 @@ function DraftSection({ study }: { study: Study }) {
           Ao publicar, o estudo ganha um link público e passa a aceitar
           respostas. Depois disso ele não pode mais ser editado.
         </p>
-        {hasUnsavedChanges && (
-          <p id="publish-blocked" className="text-sm text-red-700">
-            Há alterações não salvas. Salve o rascunho antes de publicar.
+        {updateStudy.isPending ? (
+          <p id="publish-blocked" role="status" className="text-sm">
+            Salvando o rascunho. Aguarde para publicar.
           </p>
+        ) : (
+          hasUnsavedChanges && (
+            <p id="publish-blocked" className="text-sm text-red-700">
+              Há alterações não salvas. Salve o rascunho antes de publicar.
+            </p>
+          )
         )}
         <div>
           <StudyAction
@@ -77,7 +83,7 @@ function DraftSection({ study }: { study: Study }) {
             studyTitle={study.title}
             description="Verifique os dados antes de publicar. O link público será liberado e os dados ficarão bloqueados para edição."
             pending={publishStudy.isPending}
-            blocked={hasUnsavedChanges}
+            blocked={hasUnsavedChanges || updateStudy.isPending}
             error={publishStudy.error}
             onConfirm={(done) =>
               publishStudy.mutate(undefined, { onSuccess: done })

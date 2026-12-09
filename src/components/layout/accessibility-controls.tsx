@@ -50,6 +50,7 @@ function AccessibilityPreferences({ allowLibras }: { allowLibras: boolean }) {
       pathname.startsWith("/studies/"));
   const [alternative, setAlternative] = useState(false);
   const [textSize, setTextSize] = useState("100");
+  const [dismissedTextTip, setDismissedTextTip] = useState(false);
   const [libras, setLibras] = useState<
     "idle" | "loading" | "ready" | "loaded" | "error"
   >("idle");
@@ -117,7 +118,13 @@ function AccessibilityPreferences({ allowLibras }: { allowLibras: boolean }) {
   }
 
   return (
-    <fieldset className="accessibility-controls">
+    <fieldset
+      className="accessibility-controls"
+      data-text-tip-dismissed={dismissedTextTip}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setDismissedTextTip(true);
+      }}
+    >
       <legend className="sr-only">Acessibilidade</legend>
       {showLibras && (
         <>
@@ -171,28 +178,31 @@ function AccessibilityPreferences({ allowLibras }: { allowLibras: boolean }) {
         ].map(({ step, symbol, label }) => {
           const next = textSizes[textSizes.indexOf(textSize) + step];
           return (
-            <div className="accessibility-text-action" key={symbol}>
-              <button
-                type="button"
-                className="accessibility-option"
-                aria-label={label}
-                aria-disabled={!next}
-                onClick={() => {
-                  if (next) changeTextSize(next);
-                }}
-              >
-                {symbol}
-              </button>
-              <span className="accessibility-text-tip" aria-hidden="true">
-                {label}
-              </span>
-            </div>
+            <button
+              key={symbol}
+              type="button"
+              className="accessibility-option"
+              aria-label={label}
+              aria-disabled={!next}
+              data-text-step={step}
+              onFocus={() => setDismissedTextTip(false)}
+              onPointerEnter={() => setDismissedTextTip(false)}
+              onClick={() => {
+                if (next) changeTextSize(next);
+              }}
+            >
+              {symbol}
+            </button>
           );
         })}
         <span className="sr-only" role="status">
           Tamanho do texto: {textSize}%
         </span>
       </div>
+      <p className="accessibility-text-tip" aria-hidden="true">
+        <span>Diminuir o tamanho do texto</span>
+        <span>Aumentar o tamanho do texto</span>
+      </p>
     </fieldset>
   );
 }

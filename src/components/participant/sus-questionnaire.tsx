@@ -151,14 +151,9 @@ export function SusQuestionnaire({ slug, onSubmitted }: SusQuestionnaireProps) {
   }
 
   function handleAnswer(index: number, value: number) {
-    const nextAnswers = answers.map((answer, i) =>
-      i === index ? value : answer,
+    setAnswers((current) =>
+      current.map((answer, i) => (i === index ? value : answer)),
     );
-    setAnswers(nextAnswers);
-
-    if (!isComplete(answers) && isComplete(nextAnswers)) {
-      openConfirmation();
-    }
   }
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
