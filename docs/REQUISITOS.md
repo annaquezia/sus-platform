@@ -22,6 +22,12 @@ O **SUS Platform** é uma aplicação web desenvolvida para a disciplina de **In
 | FR-07 | Alta | Exibir resultados individuais e agregados por estudo. | A visão individual apresenta o código da resposta, as dez marcações e o escore SUS. A visão agregada apresenta o total de respostas e os escores médio, mínimo e máximo. Com escores 0, 50 e 100, o painel mostra total 3, média 50, mínimo 0 e máximo 100. |
 | FR-08 | Alta | Exportar os resultados individuais e agregados em CSV. | O pesquisador pode baixar dois arquivos UTF-8 para o estudo selecionado. O CSV individual contém uma linha por resposta, com código, dez marcações e escore. O CSV agregado contém uma linha com total, média, mínimo e máximo. Os valores correspondem aos exibidos no painel. |
 
+### Versão brasileira do instrumento
+
+A redação das dez afirmações segue a Tabela 1 de [Lourenço, Carmona e Lopes (2022)](https://doi.org/10.5294/aqui.2022.22.2.8), com a ordem e a polaridade usadas no cálculo global da SUS. As respostas usam uma escala de concordância de 1 a 5.
+
+A equipe mantém as explicações opcionais por afirmação, abertas pelo botão de ajuda. Elas foram escritas para a plataforma e fazem parte do protocolo de aplicação do projeto. Registre seu uso ao relatar a coleta, pois as explicações podem influenciar a interpretação dos itens. As evidências de validação publicadas para a tradução não abrangem essas ajudas.
+
 ### Texto padrão da página do participante
 
 **Como participar**

@@ -336,7 +336,7 @@ Decisões tomadas nesta base, abertas à revisão da equipe:
 
 Fora do escopo desta base:
 
-- **Texto das afirmações SUS**: `src/lib/config/sus-questionnaire.ts` usa uma tradução corrente em português; a equipe precisa confirmar a versão adotada (BR-01).
+- **Texto das afirmações SUS**: `src/lib/config/sus-questionnaire.ts` reúne os itens da [versão brasileira adotada e documentada nos requisitos](./REQUISITOS.md#versão-brasileira-do-instrumento) (BR-01).
 - **Limite de requisições** nas rotas públicas e no login.
 - **Visual definitivo** das telas, com a revisão de acessibilidade (NFR-03) em leitor de tela.
 - **Paginação** das respostas individuais, se o volume passar do previsto.

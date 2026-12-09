@@ -307,5 +307,5 @@ A mesma rota mostra duas composições, conforme a situação do estudo.
 
 ## 6. Pendências de conteúdo
 
-- **Texto das dez afirmações SUS.** `src/lib/config/sus-questionnaire.ts` usa uma tradução corrente em português. A equipe precisa confirmar a versão adotada antes de coletar dados reais (BR-01).
+- **Texto das dez afirmações SUS.** `src/lib/config/sus-questionnaire.ts` reúne os itens da [versão brasileira adotada e documentada nos requisitos](./REQUISITOS.md#versão-brasileira-do-instrumento) (BR-01).
 - **Identidade visual.** Cores, tipografia e componentes ainda não foram definidos.
