@@ -132,6 +132,8 @@ export function SusQuestionnaire({ slug, onSubmitted }: SusQuestionnaireProps) {
    */
   const [reportedMissing, setReportedMissing] = useState<number[]>([]);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
+  const confirmation = useRef<HTMLDialogElement>(null);
+  const reviewButton = useRef<HTMLButtonElement>(null);
   /** One idempotency key per attempt: retries reuse it, so nothing duplicates. */
   const submissionIdRef = useRef<string | null>(null);
 
@@ -140,8 +142,18 @@ export function SusQuestionnaire({ slug, onSubmitted }: SusQuestionnaireProps) {
   const remaining = reportedMissing.filter(isStillMissing);
   const showSummary = remaining.length > 0;
 
+  function openConfirmation() {
+    if (!confirmation.current?.open) {
+      submitResponse.reset();
+      confirmation.current?.showModal();
+      reviewButton.current?.focus();
+    }
+  }
+
   function handleAnswer(index: number, value: number) {
-    setAnswers(answers.map((answer, i) => (i === index ? value : answer)));
+    setAnswers((current) =>
+      current.map((answer, i) => (i === index ? value : answer)),
+    );
   }
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -158,11 +170,22 @@ export function SusQuestionnaire({ slug, onSubmitted }: SusQuestionnaireProps) {
       return;
     }
 
+    openConfirmation();
+  }
+
+  function confirmSubmission() {
+    if (!isComplete(answers) || submitResponse.isPending) return;
+
     setReportedMissing([]);
     submissionIdRef.current ??= createUuid();
     submitResponse.mutate(
       { submissionId: submissionIdRef.current, answers },
-      { onSuccess: onSubmitted },
+      {
+        onSuccess: (receipt) => {
+          confirmation.current?.close();
+          onSubmitted(receipt);
+        },
+      },
     );
   }
 
@@ -170,8 +193,8 @@ export function SusQuestionnaire({ slug, onSubmitted }: SusQuestionnaireProps) {
     <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
       <h2 className="text-lg font-medium">Questionário</h2>
       <p className="text-sm text-neutral-700">
-        Para cada afirmação, escolha de 1 (discordo totalmente) a 5 (concordo
-        totalmente).
+        Para cada afirmação, escolha de 1 ({SUS_SCALE[0].label.toLowerCase()}) a
+        5 ({SUS_SCALE[4].label.toLowerCase()}).
       </p>
       <p role="status" className="survey-progress">
         {answers.filter((answer) => answer !== null).length} de{" "}
@@ -213,15 +236,52 @@ export function SusQuestionnaire({ slug, onSubmitted }: SusQuestionnaireProps) {
         />
       ))}
 
-      {submitResponse.isError && (
-        <Alert tone="error">{errorMessage(submitResponse.error)}</Alert>
-      )}
-
       <div>
-        <Button type="submit" disabled={submitResponse.isPending}>
-          {submitResponse.isPending ? "Enviando…" : "Enviar respostas"}
+        <Button type="submit" aria-haspopup="dialog">
+          Enviar respostas
         </Button>
       </div>
+
+      <dialog
+        ref={confirmation}
+        className="survey-confirmation"
+        aria-labelledby="survey-confirm-title"
+        aria-describedby="survey-confirm-description"
+        onCancel={(event) => {
+          if (submitResponse.isPending) event.preventDefault();
+        }}
+      >
+        <h2 id="survey-confirm-title" className="section-title">
+          Enviar suas respostas?
+        </h2>
+        <p id="survey-confirm-description">
+          Você respondeu às dez afirmações. Confirme o envio ou volte para
+          revisar suas escolhas.
+        </p>
+        {submitResponse.isError && (
+          <Alert tone="error">{errorMessage(submitResponse.error)}</Alert>
+        )}
+        <div className="actions">
+          <Button
+            type="button"
+            ref={reviewButton}
+            variant="secondary"
+            aria-disabled={submitResponse.isPending}
+            onClick={() => {
+              if (!submitResponse.isPending) confirmation.current?.close();
+            }}
+          >
+            Revisar respostas
+          </Button>
+          <Button
+            type="button"
+            aria-disabled={submitResponse.isPending}
+            onClick={confirmSubmission}
+          >
+            {submitResponse.isPending ? "Enviando…" : "Confirmar envio"}
+          </Button>
+        </div>
+      </dialog>
     </form>
   );
 }

@@ -1,3 +1,5 @@
+import { SUS_SCALE } from "@/lib/config/sus-questionnaire";
+
 /**
  * Standard participation text (FR-03). It is the same for every study and is
  * defined in docs/REQUISITOS.md: researchers do not write or edit it.
@@ -25,9 +27,9 @@ export function ParticipationInstructions() {
           </li>
           <li>
             <strong>Escolha uma opção para cada afirmação.</strong> A escala vai
-            de 1 (discordo totalmente) a 5 (concordo totalmente). Leia cada
-            frase com atenção, pois algumas descrevem facilidades e outras
-            descrevem dificuldades.
+            de 1 ({SUS_SCALE[0].label.toLowerCase()}) a 5 (
+            {SUS_SCALE[4].label.toLowerCase()}). Leia cada frase com atenção,
+            pois algumas descrevem facilidades e outras descrevem dificuldades.
           </li>
           <li>
             <strong>Use a ajuda se tiver dúvida sobre uma frase.</strong> O

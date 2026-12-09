@@ -1,15 +1,17 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import { useLogout } from "@/hooks/mutations";
 import { useMe } from "@/hooks/queries";
 
-/**
- * Wireframe — name of the signed-in researcher and the logout button.
- * Consumes `GET /api/auth/me` and `POST /api/auth/logout`.
- */
-export function ResearcherMenu() {
+export function ResearcherName() {
   const { data: researcher } = useMe();
+
+  return researcher ? (
+    <span className="text-sm text-neutral-700">{researcher.name}</span>
+  ) : null;
+}
+
+export function ResearcherLogout() {
   const logout = useLogout();
 
   function handleLogout() {
@@ -20,22 +22,32 @@ export function ResearcherMenu() {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      {researcher && (
-        <span className="text-sm text-neutral-700">{researcher.name}</span>
-      )}
+    <div className="study-sidebar-logout">
       {logout.isError && (
         <span role="alert" className="text-sm text-red-700">
           Não foi possível sair. Tente novamente.
         </span>
       )}
-      <Button
-        variant="secondary"
+      <button
+        type="button"
+        className="study-filter"
         onClick={handleLogout}
         disabled={logout.isPending}
       >
-        Sair
-      </Button>
+        <svg
+          aria-hidden="true"
+          className="study-nav-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M10 17l5-5-5-5M15 12H3m12-8h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" />
+        </svg>
+        <span>{logout.isPending ? "Saindo…" : "Sair"}</span>
+      </button>
     </div>
   );
 }

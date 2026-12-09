@@ -1,11 +1,12 @@
 import { type ReactNode, Suspense } from "react";
-import { ResearcherMenu } from "@/components/layout/researcher-menu";
+import { ResearcherName } from "@/components/layout/researcher-menu";
+import { AccessibilityControls } from "./accessibility-controls";
 import { Brand } from "./brand";
 
 /**
  * Wireframe — chrome of the researcher area: top bar and content column.
  * The top bar is static, so it is part of the prerendered shell; only the
- * menu waits for the session.
+ * researcher name waits for the session.
  */
 export function ResearcherShell({ children }: { children: ReactNode }) {
   return (
@@ -15,10 +16,13 @@ export function ResearcherShell({ children }: { children: ReactNode }) {
       </a>
       <header className="site-header study-header">
         <div className="wrap header-inner">
-          <Brand href="/studies" />
+          <Brand />
           <Suspense fallback={null}>
-            <ResearcherMenu />
+            <ResearcherName />
           </Suspense>
+        </div>
+        <div className="wrap accessibility-bar">
+          <AccessibilityControls allowLibras />
         </div>
       </header>
       <main

@@ -1,145 +1,98 @@
 # SUS Platform
 
-![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
+![Status: desenvolvimento concluído](https://img.shields.io/badge/status-desenvolvimento%20conclu%C3%ADdo-brightgreen)
 ![Next.js](https://img.shields.io/badge/Next.js-black?logo=next.js)
 ![React](https://img.shields.io/badge/React-20232A?logo=react)
-![License](https://img.shields.io/badge/license-MIT-green)
+![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+
+[Read in English](README.md)
 
 ## Sobre o projeto
 
-O **SUS Platform** é uma aplicação web desenvolvida como trabalho acadêmico da disciplina de **Interação Humano-Computador (IHC)** do mestrado da Pontifícia Universidade Católica do Paraná (PUCPR).
+A **SUS Platform** é uma aplicação web para conduzir estudos de usabilidade com a **System Usability Scale (SUS)**. O projeto foi desenvolvido em 2026 para a disciplina de Interação Humano-Computador (IHC) do mestrado da Pontifícia Universidade Católica do Paraná (PUCPR).
 
-O projeto tem como objetivo desenvolver uma ferramenta para auxiliar pesquisadores na condução de estudos de avaliação de usabilidade, utilizando o instrumento **System Usability Scale (SUS)**.
+O desenvolvimento do projeto acadêmico está concluído. A plataforma reúne o fluxo de avaliação, da criação do rascunho e do compartilhamento do questionário à coleta de respostas, ao cálculo dos escores e à exportação dos resultados.
 
-A plataforma busca centralizar e automatizar todo o processo de avaliação, desde a criação dos estudos e a coleta de respostas até o cálculo dos escores, a análise, a visualização e a exportação dos resultados.
+## Funcionalidades
 
-## Objetivos
+| Área | O que a plataforma oferece |
+| --- | --- |
+| Gestão de estudos | Criar uma conta de pesquisador, entrar na área restrita, criar e editar rascunhos, filtrar estudos por situação, publicar um link compartilhável e encerrar a coleta. |
+| Questionário público | Ler as orientações, registrar o aceite e responder às dez afirmações da SUS. Cada item inclui cinco opções rotuladas e uma explicação. O formulário indica as pendências e pede confirmação antes de registrar o envio. |
+| Privacidade dos participantes | O questionário não solicita nome, e-mail ou documento. A equipe de pesquisa consulta as respostas individuais por código. Após o envio, a pessoa participante recebe uma confirmação e o código do envio. |
+| Painel de resultados | Consultar o total de respostas, a média, o menor e o maior escore, a distribuição dos escores e a análise por afirmação. As respostas individuais são numeradas e permitem consultar o código original do envio. |
+| Exportação de dados | Baixar CSVs separados para o resumo e as respostas individuais ou uma planilha Excel formatada com as abas **Dashboard**, **Respostas** e **Legenda**. |
 
-- Facilitar a criação e o gerenciamento de estudos de usabilidade;
-- Digitalizar a aplicação do questionário SUS;
-- Automatizar a coleta e o armazenamento das respostas;
-- Garantir o cálculo dos escores conforme o protocolo do instrumento;
-- Facilitar a análise e a interpretação dos resultados;
-- Promover a acessibilidade, a usabilidade e a reprodutibilidade das avaliações.
+Estudos publicados aceitam respostas enquanto a coleta está em aberto. O encerramento bloqueia novos envios e preserva os resultados para consulta pela equipe de pesquisa.
 
-## System Usability Scale (SUS)
+## Como funciona a escala SUS
 
-O System Usability Scale é um instrumento desenvolvido por John Brooke para avaliar a usabilidade percebida de sistemas, produtos e serviços.
+John Brooke desenvolveu a SUS para medir a **usabilidade percebida**. Depois de usar o sistema avaliado, cada participante responde a dez afirmações em uma escala de cinco pontos. A aplicação converte as marcações em um escore de **0 a 100 pontos SUS**.
 
-O instrumento é composto por 10 afirmações, respondidas por meio de uma escala Likert de cinco pontos. As respostas são processadas conforme um protocolo de cálculo que resulta em um escore entre 0 e 100.
+O painel usa **68 pontos como referência histórica de comparação**. A página **Sobre a escala SUS**, dentro da área do pesquisador, apresenta as dez afirmações, o método de cálculo e as faixas de interpretação. O escore é expresso em pontos.
 
-O escore obtido representa uma medida padronizada de usabilidade percebida, não devendo ser interpretado como uma porcentagem.
+## Acessibilidade
 
-## Funcionalidades previstas
+O projeto adota a [WCAG 2.2](https://www.w3.org/TR/WCAG22/) como referência de acessibilidade. A página inicial explica como os recursos abaixo se relacionam com critérios específicos:
 
-### Gerenciamento de estudos
-
-- [ ] Cadastro de pesquisadores;
-- [ ] Criação, edição e gerenciamento de estudos;
-- [ ] Geração de links para participação;
-- [ ] Controle de abertura e encerramento das coletas.
-
-### Coleta de dados
-
-- [ ] Aplicação digital do questionário SUS;
-- [ ] Validação das respostas;
-- [ ] Armazenamento dos dados coletados;
-- [ ] Acompanhamento da quantidade de participantes.
-
-### Análise de resultados
-
-- [ ] Cálculo automático dos escores SUS;
-- [ ] Cálculo de estatísticas descritivas;
-- [ ] Dashboard de resultados;
-- [ ] Visualização gráfica dos dados;
-- [ ] Consulta de respostas individuais;
-- [ ] Exportação dos dados em CSV.
+- **VLibras** oferece tradução automática de textos para a Língua Brasileira de Sinais, sob demanda.
+- **Cores acessíveis** ativa uma paleta alternativa em azul e âmbar. Os estados e as escolhas do questionário também são identificados em texto.
+- **Ajuste do tamanho do texto** permite ampliar a leitura de 100% a 200%. O navegador guarda as preferências de tamanho e cor.
+- **Navegação por teclado e leitor de tela** conta com o atalho **Ir para o conteúdo**, foco visível, títulos em ordem hierárquica, opções rotuladas e avisos de respostas pendentes.
 
 ## Tecnologias
 
-- **Next.js:** framework para desenvolvimento da aplicação web;
-- **React:** biblioteca para construção das interfaces de usuário;
-- **TypeScript:** linguagem do projeto, em modo estrito;
-- **PostgreSQL** com **Drizzle ORM:** banco de dados e migrações;
-- **Zod:** validação dos dados de entrada e formato das respostas da API;
-- **TanStack Query:** busca e cache de dados no navegador;
-- **Tailwind CSS:** estilos;
-- **Biome:** lint e formatação.
+- **Aplicação:** Next.js, React, TypeScript e Tailwind CSS.
+- **Dados e validação:** PostgreSQL, Drizzle ORM, Zod e TanStack Query.
+- **Exportação em Excel:** ExcelJS.
+- **Qualidade do código:** Biome e o executor de testes do Node.js.
 
-## Como executar
+## Como executar localmente
 
-Pré-requisitos: **Node.js 22.18 ou superior** (recomendado: 24) e **Docker**, para o PostgreSQL local.
+Use **Node.js 22.18 ou superior** (24 recomendado) e **Docker com Compose** para o PostgreSQL local. Na raiz do repositório, execute:
 
 ```sh
-npm install                  # dependências
-cp .env.example .env.local   # variáveis de ambiente
-npm run db:up                # PostgreSQL em Docker (porta 5432)
-npm run db:migrate           # cria as tabelas
-npm run dev                  # http://localhost:3000
+npm ci
+cp .env.example .env.local
+npm run db:up
+npm run db:migrate
+npm run dev
 ```
 
-Se a porta 5432 já estiver em uso, defina outra em `POSTGRES_PORT` ao subir o banco e ajuste `DATABASE_URL` em `.env.local`.
+Acesse [http://localhost:3000](http://localhost:3000). Se a porta 5432 estiver ocupada, defina `POSTGRES_PORT` ao iniciar o Docker Compose e ajuste a porta de `DATABASE_URL` em `.env.local`. Se o projeto já estiver configurado, use o arquivo `.env.local` existente.
 
-| Comando | O que faz |
+| Comando | Finalidade |
 | --- | --- |
-| `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` / `npm start` | Versão de produção |
-| `npm test` | Testes, incluindo os casos de verificação da pontuação SUS |
-| `npm run typecheck` | Verificação de tipos |
-| `npm run check` | Lint e formatação (corrige o que for possível) |
-| `npm run check:ci` | Lint e formatação, sem alterar arquivos |
-| `npm run db:up` / `npm run db:down` | Sobe ou derruba o PostgreSQL local |
-| `npm run db:generate` | Gera uma migração a partir de mudanças no schema |
-| `npm run db:migrate` | Aplica as migrações pendentes |
+| `npm run dev` | Inicia o servidor de desenvolvimento. |
+| `npm run build` / `npm start` | Gera e executa a versão de produção. |
+| `npm test` | Executa os testes automatizados, incluindo os casos de cálculo da SUS. |
+| `npm run typecheck` | Verifica os tipos TypeScript. |
+| `npm run check:ci` | Verifica a formatação e as regras de lint. |
+| `npm run db:up` / `npm run db:down` | Inicia ou encerra o PostgreSQL local. |
+| `npm run db:migrate` | Aplica as migrações pendentes do banco de dados. |
 
 ## Documentação
 
 | Documento | Conteúdo |
 | --- | --- |
-| [docs/REQUISITOS.md](docs/REQUISITOS.md) | Requisitos funcionais, não funcionais e regras de pontuação |
-| [docs/ARQUITETURA.md](docs/ARQUITETURA.md) | Camadas, estrutura de pastas, modelo de dados e como adicionar uma rota |
-| [docs/API.md](docs/API.md) | Contrato de cada rota da API |
-| [docs/WIREFRAMES.md](docs/WIREFRAMES.md) | Wireframes das telas e as rotas que cada uma consome |
-| [docs/CALCULO_SUS.md](docs/CALCULO_SUS.md) | Núcleo de validação e cálculo do escore SUS |
-
-## Princípios de desenvolvimento
-
-O desenvolvimento da plataforma considera os seguintes princípios de Interação Humano-Computador:
-
-- Design centrado no usuário;
-- Usabilidade;
-- Acessibilidade digital;
-- Consistência de interface;
-- Privacidade dos participantes;
-- Confiabilidade dos resultados;
-- Reprodutibilidade científica.
+| [Requisitos](docs/REQUISITOS.md) | Requisitos funcionais e não funcionais e regras de pontuação. |
+| [Arquitetura](docs/ARQUITETURA.md) | Camadas do projeto, estrutura de pastas e modelo de dados. |
+| [API](docs/API.md) | Rotas e contratos da API. |
+| [Wireframes](docs/WIREFRAMES.md) | Esboços das telas e suas rotas de API. |
+| [Cálculo SUS](docs/CALCULO_SUS.md) | Validação das respostas, cálculo do escore e casos de teste. |
 
 ## Equipe
 
-| Integrante | GitHub                                  |
-|---|-----------------------------------------|
-| Integrante 1 | Anna Quézia dos Santos                  |
-| Integrante 2 | Helton Tessari Brandão                  |
-| Integrante 3 | Luiz Fernando Brasão da Fonseca Martins |
-
-## Contexto acadêmico
-
-- **Instituição:** Pontifícia Universidade Católica do Paraná (PUCPR)
-- **Nível:** Mestrado
-- **Disciplina:** Interação Humano-Computador (IHC)
-- **Ano:** 2026
-- **Instrumento de avaliação:** System Usability Scale (SUS)
+- Anna Quézia dos Santos
+- Helton Tessari Brandão
+- Luiz Fernando Brasão da Fonseca Martins
 
 ## Referências
 
-BROOKE, J. SUS: A "quick and dirty" usability scale. In: JORDAN, P. W. et al. *Usability Evaluation in Industry*. London: Taylor & Francis, 1996. p. 189–194.
-
-BANGOR, A.; KORTUM, P. T.; MILLER, J. T. An empirical evaluation of the System Usability Scale. *International Journal of Human–Computer Interaction*, v. 24, n. 6, p. 574–594, 2008.
+- BROOKE, J. *SUS: A “quick and dirty” usability scale*. In: *Usability Evaluation in Industry*. Taylor & Francis, 1996. p. 189–194.
+- BANGOR, A.; KORTUM, P. T.; MILLER, J. T. [An empirical evaluation of the System Usability Scale](https://doi.org/10.1080/10447310802205776). *International Journal of Human–Computer Interaction*, v. 24, n. 6, p. 574–594, 2008.
+- LEWIS, J. R. [The System Usability Scale: Past, present, and future](https://doi.org/10.1080/10447318.2018.1455307). *International Journal of Human–Computer Interaction*, v. 34, n. 7, p. 577–590, 2018.
 
 ## Licença
 
-Este projeto está licenciado sob a MIT License. Consulte o arquivo LICENSE para mais informações.
-
----
-
-Projeto desenvolvido para fins acadêmicos na disciplina de Interação Humano-Computador (IHC).
+O projeto está disponível sob a [Licença MIT](LICENSE).

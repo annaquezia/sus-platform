@@ -142,16 +142,17 @@ export function createStudyWorkbook(
   }
 
   const answers = workbook.addWorksheet("Respostas", {
-    views: [{ state: "frozen", xSplit: 1, ySplit: 4, showGridLines: false }],
+    views: [{ state: "frozen", xSplit: 2, ySplit: 4, showGridLines: false }],
   });
   answers.columns = [
     { width: 16 },
+    { width: 18 },
     ...SUS_STATEMENTS.map(() => ({ width: 9 })),
     { width: 14 },
   ];
-  band(answers, "A1:L1", "SUS Platform · Respostas individuais", 15);
+  band(answers, "A1:M1", "SUS Platform · Respostas individuais", 15);
   answers.getRow(1).height = 30;
-  answers.mergeCells("A2:L2");
+  answers.mergeCells("A2:M2");
   const responseNote = answers.getCell("A2");
   responseNote.value =
     "Ordem de recebimento · Consulte a aba Legenda para interpretar Q1 a Q10.";
@@ -160,6 +161,7 @@ export function createStudyWorkbook(
   const headings = answers.getRow(4);
   headings.values = [
     "Resposta nº",
+    "Código do envio",
     ...SUS_STATEMENTS.map((_, index) => `Q${index + 1}`),
     "Escore SUS",
   ];
@@ -167,21 +169,21 @@ export function createStudyWorkbook(
   headings.eachCell((cell) => {
     cell.alignment = { ...cell.alignment, horizontal: "center" };
   });
-  responses.forEach(({ answers: values, score }, index) => {
-    const row = answers.addRow([index + 1, ...values, score]);
+  responses.forEach(({ answers: values, code, score }, index) => {
+    const row = answers.addRow([index + 1, code, ...values, score]);
     row.height = 20;
     row.eachCell((cell, column) => {
       paint(
         cell,
         index % 2 === 0 ? cream : white,
         ink,
-        column === 1 || column === 12,
+        column === 1 || column === 13,
       );
       cell.alignment = { ...cell.alignment, horizontal: "center" };
-      if (column === 12) cell.numFmt = "0.0";
+      if (column === 13) cell.numFmt = "0.0";
     });
   });
-  answers.autoFilter = `A4:L${4 + total}`;
+  answers.autoFilter = `A4:M${4 + total}`;
   answers.pageSetup = {
     orientation: "landscape",
     fitToPage: true,
