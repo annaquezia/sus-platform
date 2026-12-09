@@ -1,6 +1,6 @@
 # SUS Platform
 
-![Status: desenvolvimento concluído](https://img.shields.io/badge/status-desenvolvimento%20conclu%C3%ADdo-brightgreen)
+![Status: validação final](https://img.shields.io/badge/status-valida%C3%A7%C3%A3o%20final-blue)
 ![Next.js](https://img.shields.io/badge/Next.js-black?logo=next.js)
 ![React](https://img.shields.io/badge/React-20232A?logo=react)
 ![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
@@ -11,7 +11,7 @@
 
 A **SUS Platform** é uma aplicação web para conduzir estudos de usabilidade com a **System Usability Scale (SUS)**. O projeto foi desenvolvido em 2026 para a disciplina de Interação Humano-Computador (IHC) do mestrado da Pontifícia Universidade Católica do Paraná (PUCPR).
 
-O desenvolvimento do projeto acadêmico está concluído. A plataforma reúne o fluxo de avaliação, da criação do rascunho e do compartilhamento do questionário à coleta de respostas, ao cálculo dos escores e à exportação dos resultados.
+O fluxo principal está implementado e em validação final para a apresentação. A plataforma reúne o fluxo de avaliação, da criação do rascunho e do compartilhamento do questionário à coleta de respostas, ao cálculo dos escores e à exportação dos resultados.
 
 ## Funcionalidades
 
@@ -29,6 +29,8 @@ Estudos publicados aceitam respostas enquanto a coleta está em aberto. O encerr
 
 John Brooke desenvolveu a SUS para medir a **usabilidade percebida**. Depois de usar o sistema avaliado, cada participante responde a dez afirmações em uma escala de cinco pontos. A aplicação converte as marcações em um escore de **0 a 100 pontos SUS**.
 
+Os dez itens seguem a versão brasileira de Lourenço, Carmona e Lopes (2022). Os extremos são **1 — Discordo fortemente** e **5 — Concordo fortemente**. As ajudas opcionais foram escritas pela equipe; a validação publicada da tradução não abrange essas explicações. Veja a [metodologia adotada](docs/METODOLOGIA_SUS.md).
+
 O painel usa **68 pontos como referência histórica de comparação**. A página **Sobre a escala SUS**, dentro da área do pesquisador, apresenta as dez afirmações, o método de cálculo e as faixas de interpretação. O escore é expresso em pontos.
 
 ## Acessibilidade
@@ -39,6 +41,8 @@ O projeto adota a [WCAG 2.2](https://www.w3.org/TR/WCAG22/) como referência de 
 - **Cores acessíveis** ativa uma paleta alternativa em azul e âmbar. Os estados e as escolhas do questionário também são identificados em texto.
 - **Ajuste do tamanho do texto** permite ampliar a leitura de 100% a 200%. O navegador guarda as preferências de tamanho e cor.
 - **Navegação por teclado e leitor de tela** conta com o atalho **Ir para o conteúdo**, foco visível, títulos em ordem hierárquica, opções rotuladas e avisos de respostas pendentes.
+
+As verificações de teclado, contraste e ampliação estão registradas em [Verificação da entrega](docs/VERIFICACAO.md). A revisão manual com leitor de tela e da tradução automática em Libras ainda precisa ser feita.
 
 ## Tecnologias
 
@@ -65,6 +69,7 @@ Acesse [http://localhost:3000](http://localhost:3000). Se a porta 5432 estiver o
 | --- | --- |
 | `npm run dev` | Inicia o servidor de desenvolvimento. |
 | `npm run build` / `npm start` | Gera e executa a versão de produção. |
+| `npm run demo:sus` | Cria um estudo de simulação com 100 respostas pela API local. Veja o [roteiro de demonstração](docs/DEMONSTRACAO.md). |
 | `npm test` | Executa os testes automatizados, incluindo os casos de cálculo da SUS. |
 | `npm run typecheck` | Verifica os tipos TypeScript. |
 | `npm run check:ci` | Verifica a formatação e as regras de lint. |
@@ -78,8 +83,11 @@ Acesse [http://localhost:3000](http://localhost:3000). Se a porta 5432 estiver o
 | [Requisitos](docs/REQUISITOS.md) | Requisitos funcionais e não funcionais e regras de pontuação. |
 | [Arquitetura](docs/ARQUITETURA.md) | Camadas do projeto, estrutura de pastas e modelo de dados. |
 | [API](docs/API.md) | Rotas e contratos da API. |
-| [Wireframes](docs/WIREFRAMES.md) | Esboços das telas e suas rotas de API. |
+| [Wireframes](docs/WIREFRAMES.md) | Registro da estrutura inicial das telas e do consumo da API. |
 | [Cálculo SUS](docs/CALCULO_SUS.md) | Validação das respostas, cálculo do escore e casos de teste. |
+| [Metodologia SUS](docs/METODOLOGIA_SUS.md) | Versão, escala, ajudas e limites da interpretação. |
+| [Demonstração](docs/DEMONSTRACAO.md) | Preparação dos 100 envios sintéticos e roteiro de apresentação. |
+| [Verificação](docs/VERIFICACAO.md) | Conferências realizadas e pendências da entrega. |
 
 ## Equipe
 
@@ -90,6 +98,7 @@ Acesse [http://localhost:3000](http://localhost:3000). Se a porta 5432 estiver o
 ## Referências
 
 - BROOKE, J. *SUS: A “quick and dirty” usability scale*. In: *Usability Evaluation in Industry*. Taylor & Francis, 1996. p. 189–194.
+- LOURENÇO, D. F.; CARMONA, E. V.; LOPES, M. H. B. M. [Tradução e adaptação transcultural da System Usability Scale para o português do Brasil](https://doi.org/10.5294/aqui.2022.22.2.8). *Aquichan*, v. 22, n. 2, e2228, 2022.
 - BANGOR, A.; KORTUM, P. T.; MILLER, J. T. [An empirical evaluation of the System Usability Scale](https://doi.org/10.1080/10447310802205776). *International Journal of Human–Computer Interaction*, v. 24, n. 6, p. 574–594, 2008.
 - LEWIS, J. R. [The System Usability Scale: Past, present, and future](https://doi.org/10.1080/10447318.2018.1455307). *International Journal of Human–Computer Interaction*, v. 34, n. 7, p. 577–590, 2018.
 

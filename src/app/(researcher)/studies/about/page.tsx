@@ -42,6 +42,12 @@ export default function AboutSusPage() {
               Cada pessoa responde às afirmações na ordem abaixo e marca uma
               opção de concordância por item.
             </p>
+            <p>
+              A redação segue a versão brasileira de Lourenço, Carmona e Lopes
+              (2022). As explicações abertas pelo botão de ajuda foram escritas
+              pela equipe da plataforma. As evidências de validação da tradução
+              não abrangem essas explicações nem esta interface.
+            </p>
             <ul className="sus-guide-scale">
               {SUS_SCALE.map(({ value, label }) => (
                 <li key={value}>
@@ -129,6 +135,12 @@ export default function AboutSusPage() {
           <section className="study-detail-card" aria-labelledby="sus-sources">
             <h2 id="sus-sources">Referências</h2>
             <ul className="sus-guide-sources">
+              <li>
+                <a href="https://doi.org/10.5294/aqui.2022.22.2.8">
+                  Lourenço, Carmona e Lopes (2022) — versão brasileira das
+                  afirmações
+                </a>
+              </li>
               <li>
                 <a href="https://digital.ahrq.gov/sites/default/files/docs/survey/systemusabilityscale%2528sus%2529_comp%255B1%255D.pdf">
                   Brooke (1996) — capítulo original sobre a escala SUS (PDF)
