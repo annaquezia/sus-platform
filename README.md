@@ -18,7 +18,7 @@ Development for the academic project is complete. The platform supports study cr
 | Area | What the platform supports |
 | --- | --- |
 | Study management | Register and sign in as a researcher, create and edit drafts, filter studies by status, publish a shareable link, and close data collection. |
-| Public questionnaire | Read the instructions, confirm agreement, and answer the ten SUS statements. Each item has five labeled options and an explanation. The form identifies unanswered items and asks for confirmation before saving the submission. |
+| Public questionnaire | Read the instructions, confirm that you have read and agree with them, and answer the ten SUS statements. Each item has five labeled options and an explanation. The form identifies unanswered items and asks for confirmation before saving the submission. |
 | Participant privacy | The questionnaire asks for no name, email address, or identity document. Researchers can view individual answers by submission code. After submitting, participants receive a confirmation and their submission code. |
 | Results dashboard | Review the response count, mean, minimum, maximum, score distribution, and breakdown by statement. Individual responses are numbered and can be matched to their original submission codes. |
 | Data export | Download separate CSV files for the summary and individual responses, or a formatted Excel workbook with **Dashboard**, **Respostas** (Responses), and **Legenda** (Legend) sheets. |
@@ -103,6 +103,7 @@ The project documentation is written in Portuguese.
 - Lourenço, D. F., Carmona, E. V., & Lopes, M. H. B. M. (2022). [Translation and cross-cultural adaptation of the System Usability Scale to Brazilian Portuguese](https://doi.org/10.5294/aqui.2022.22.2.8). *Aquichan*, 22(2), e2228.
 - Bangor, A., Kortum, P. T., & Miller, J. T. (2008). [An empirical evaluation of the System Usability Scale](https://doi.org/10.1080/10447310802205776). *International Journal of Human–Computer Interaction*, 24(6), 574–594.
 - Lewis, J. R. (2018). [The System Usability Scale: Past, present, and future](https://doi.org/10.1080/10447318.2018.1455307). *International Journal of Human–Computer Interaction*, 34(7), 577–590.
+- Lewis, J. R., & Sauro, J. (2018). [Item benchmarks for the System Usability Scale](https://uxpajournal.org/wp-content/uploads/sites/7/pdf/JUS_Lewis_May2018.pdf). *Journal of Usability Studies*, 13(3), 158–167.
 
 ## License
 

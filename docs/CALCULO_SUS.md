@@ -28,11 +28,13 @@ node --test tests/sus.test.mjs
 Os quatro resultados de referência são 0, 50, 55 e 100 pontos SUS.
 [Regras e exemplos de pontuação, seção 4](./REQUISITOS.md#4-regras-de-pontuação-e-análise-sus)
 
-## Integração pela frente de Fundação
+## Integração no servidor
 
-1. Na operação de coleta do servidor, importe a função de `src/domain/sus.mts`
-   e passe o array recebido em ordem de q1 a q10, preservando os tipos originais.
-2. Trate `RespostasSusInvalidas` como erro de entrada e encerre o envio antes
-   da gravação. Após o cálculo válido e a verificação do estado do estudo,
-   persista as dez marcações e o escore retornado na mesma transação.
-3. Inclua o comando de teste na rotina de verificação compartilhada da equipe.
+1. A operação de coleta usa a função de `src/domain/sus.mts`, por meio do
+   adaptador `src/domain/sus-answers.ts`, e passa o array recebido em ordem de
+   q1 a q10, preservando os tipos originais.
+2. `RespostasSusInvalidas` é tratado como erro de entrada e interrompe o envio
+   antes da gravação. Após o cálculo válido e a verificação do estado do estudo,
+   as dez marcações e o escore são persistidos na mesma transação.
+3. Os testes do núcleo fazem parte de `npm test`, executado também na
+   verificação automática dos pull requests.

@@ -269,7 +269,7 @@ As regras estão na entidade `Study` (`canBeEdited`, `canBePublished`, `canBeClo
 
 - O login cria uma sessão no banco e devolve um **cookie `session_token`** `HttpOnly`, `SameSite=Lax`, com validade de 7 dias (`SESSION_TTL_HOURS`). O JavaScript da página nunca enxerga o token.
 - O banco guarda só o **SHA-256** do token; a senha é guardada com **scrypt** e sal por conta.
-- Login com e-mail desconhecido ou senha errada devolve a mesma resposta, no mesmo tempo: o e-mail desconhecido também passa por uma verificação de hash.
+- Login com e-mail desconhecido ou senha errada devolve a mesma resposta. O e-mail desconhecido também passa por uma verificação de hash, para reduzir diferenças de tempo entre os casos.
 - Sessões expiradas do pesquisador são apagadas a cada novo login.
 - Um estudo de outro pesquisador responde `404`, igual a um estudo inexistente.
 - O cookie recebe `Secure` quando a requisição chega por HTTPS. Atrás de um proxy reverso, isso depende de o proxy encaminhar `X-Forwarded-Proto: https`.
@@ -320,9 +320,9 @@ Duas regras vêm do Cache Components:
 - No código da aplicação, variáveis de ambiente são lidas somente em `src/server/core/config/env.ts`. O `drizzle.config.ts` lê `DATABASE_URL` por conta própria, porque o drizzle-kit roda fora do Next.js.
 - Antes de abrir um PR: `npm run check:ci`, `npm run typecheck`, `npm test` e `npm run build`.
 
-## 11. Decisões e próximos passos
+## 11. Decisões e fechamento da entrega
 
-Decisões tomadas nesta base, abertas à revisão da equipe:
+Decisões adotadas na entrega:
 
 | Decisão | Motivo |
 | --- | --- |
@@ -337,9 +337,9 @@ Decisões tomadas nesta base, abertas à revisão da equipe:
 
 A [metodologia](./METODOLOGIA_SUS.md) registra a versão brasileira e a escala adotadas. As [verificações](./VERIFICACAO.md) registram os testes e seus limites.
 
-Pontos que permanecem para continuidade:
+O fluxo principal está publicado no Vercel, com PostgreSQL no Neon. A equipe conferiu cadastro, publicação de estudo, 100 respostas sintéticas e exportações no ambiente publicado, além de experimentar a navegação com leitor de tela e o VLibras. O alcance dessas verificações e os ensaios locais estão em [Verificação da entrega](./VERIFICACAO.md).
 
-- Revisão manual com leitor de tela e da tradução automática em Libras.
-- Configuração e ensaio no ambiente escolhido para a apresentação.
+Pontos para continuidade além da entrega acadêmica:
+
 - Revisão das dependências transitivas do ExcelJS antes de ampliar o uso público.
 - Limite de requisições nas rotas públicas e no login, e paginação caso o volume aumente.
