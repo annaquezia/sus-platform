@@ -49,7 +49,7 @@ sequenceDiagram
 
 - A senha é guardada com scrypt e sal por conta; os parâmetros viajam dentro do hash.
 - O banco guarda só o SHA-256 do token de sessão; o valor do cookie não é recuperável a partir da tabela.
-- E-mail desconhecido e senha errada produzem a mesma resposta (`INVALID_CREDENTIALS`), no mesmo tempo: o e-mail desconhecido também passa por uma verificação de hash.
+- E-mail desconhecido e senha errada produzem a mesma resposta (`INVALID_CREDENTIALS`). O e-mail desconhecido também passa por uma verificação de hash, para reduzir diferenças de tempo entre os casos.
 - O e-mail é único. A verificação e a inserção acontecem em um único comando (`ON CONFLICT DO NOTHING`).
 - Sessão expirada é apagada na primeira validação que a encontra e, para o pesquisador que entra, a cada novo login.
 

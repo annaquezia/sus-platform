@@ -18,7 +18,7 @@ O desenvolvimento da entrega acadêmica foi concluído. A plataforma reúne a cr
 | Área | O que a plataforma oferece |
 | --- | --- |
 | Gestão de estudos | Criar uma conta de pesquisador, entrar na área restrita, criar e editar rascunhos, filtrar estudos por situação, publicar um link compartilhável e encerrar a coleta. |
-| Questionário público | Ler as orientações, registrar o aceite e responder às dez afirmações da SUS. Cada item inclui cinco opções rotuladas e uma explicação. O formulário indica as pendências e pede confirmação antes de registrar o envio. |
+| Questionário público | Ler as orientações, confirmar que leu e concorda com elas e responder às dez afirmações da SUS. Cada item inclui cinco opções rotuladas e uma explicação. O formulário indica as pendências e pede confirmação antes de registrar o envio. |
 | Privacidade dos participantes | O questionário não solicita nome, e-mail ou documento. A equipe de pesquisa consulta as respostas individuais por código. Após o envio, a pessoa participante recebe uma confirmação e o código do envio. |
 | Painel de resultados | Consultar o total de respostas, a média, o menor e o maior escore, a distribuição dos escores e a análise por afirmação. As respostas individuais são numeradas e permitem consultar o código original do envio. |
 | Exportação de dados | Baixar CSVs separados para o resumo e as respostas individuais ou uma planilha Excel formatada com as abas **Dashboard**, **Respostas** e **Legenda**. |
@@ -101,6 +101,7 @@ Acesse [http://localhost:3000](http://localhost:3000). Se a porta 5432 estiver o
 - LOURENÇO, D. F.; CARMONA, E. V.; LOPES, M. H. B. M. [Tradução e adaptação transcultural da System Usability Scale para o português do Brasil](https://doi.org/10.5294/aqui.2022.22.2.8). *Aquichan*, v. 22, n. 2, e2228, 2022.
 - BANGOR, A.; KORTUM, P. T.; MILLER, J. T. [An empirical evaluation of the System Usability Scale](https://doi.org/10.1080/10447310802205776). *International Journal of Human–Computer Interaction*, v. 24, n. 6, p. 574–594, 2008.
 - LEWIS, J. R. [The System Usability Scale: Past, present, and future](https://doi.org/10.1080/10447318.2018.1455307). *International Journal of Human–Computer Interaction*, v. 34, n. 7, p. 577–590, 2018.
+- LEWIS, J. R.; SAURO, J. [Item benchmarks for the System Usability Scale](https://uxpajournal.org/wp-content/uploads/sites/7/pdf/JUS_Lewis_May2018.pdf). *Journal of Usability Studies*, v. 13, n. 3, p. 158–167, 2018.
 
 ## Licença
 

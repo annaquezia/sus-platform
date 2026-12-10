@@ -158,6 +158,12 @@ export default function AboutSusPage() {
                   pontuação
                 </a>
               </li>
+              <li>
+                <a href="https://uxpajournal.org/wp-content/uploads/sites/7/pdf/JUS_Lewis_May2018.pdf">
+                  Lewis e Sauro (2018) — referências de pontuação usadas no
+                  painel (PDF)
+                </a>
+              </li>
             </ul>
           </section>
         </article>

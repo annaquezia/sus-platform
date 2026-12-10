@@ -296,7 +296,7 @@ DTO: [`responses/dtos/submit-response.dto.ts`](../src/app/api/public/studies/%5B
 
 | Campo | Tipo | Regras |
 | --- | --- | --- |
-| `submissionId` | UUID (versão 4) | Gerado pelo navegador **uma vez por tentativa**, com `createUuid()` de `src/lib/utils/uuid.ts` |
+| `submissionId` | UUID | O cliente da aplicação gera um UUID versão 4 **uma vez por tentativa**, com `createUuid()` de `src/lib/utils/uuid.ts` |
 | `answers` | lista | Exatamente dez inteiros de 1 a 5, na ordem das afirmações |
 
 ```json

@@ -1,6 +1,6 @@
 # Verificação da entrega — 09/12/2026
 
-Revisão feita sobre o ajuste da Anna no commit `01ca4d6` do PR #4, com os complementos desta branch. Ambiente: Node.js 24.22.3, Next.js 16.5.1, PostgreSQL 18.7 e Chromium 158, em execução local de produção. Os dados usados foram sintéticos.
+Os ensaios locais abaixo foram realizados em 09/12/2026 sobre o ajuste da Anna no commit `01ca4d6` do PR #4, com os complementos integrados no PR #5. Ambiente: Node.js 24.22.3, Next.js 16.5.1, PostgreSQL 18.7 e Chromium 158, em execução local de produção. Os dados usados foram sintéticos.
 
 ## O que foi conferido
 
@@ -20,6 +20,14 @@ A medição de volume inclui requisição HTTP e leitura do resumo em ambiente l
 
 As conferências de interface cobrem teclado, confirmação explícita, falha/repetição da atualização, preservação do rascunho e larguras de 320 e 1.280 px, com texto a 100% e 200% e paleta alternativa. O teste automático de acessibilidade não apontou violações nas três telas examinadas; algumas verificações de contraste ficaram inconclusivas. Isso não substitui a revisão humana nem certifica conformidade com WCAG.
 
+## Fechamento da entrega
+
+Os PRs [#5](https://github.com/annaquezia/sus-platform/pull/5), [#6](https://github.com/annaquezia/sus-platform/pull/6) e [#7](https://github.com/annaquezia/sus-platform/pull/7) foram integrados à `main`. A versão de fechamento funcional é o commit `f294720`. A [verificação automática do PR #7](https://github.com/annaquezia/sus-platform/actions/runs/48434309013) aprovou a instalação, a análise de código, os tipos, os 133 testes e o build; a árvore de arquivos conferida é a mesma dessa versão integrada.
+
+A demonstração está publicada em [sus-platform.vercel.app](https://sus-platform.vercel.app/), no Vercel, com PostgreSQL no Neon separado do ambiente local. A equipe conferiu nesse ambiente o cadastro, a publicação de um estudo, o envio de 100 respostas sintéticas e as exportações CSV e Excel. Esses registros complementam os ensaios locais acima; os resultados de concorrência e desempenho da tabela referem-se ao ambiente local descrito.
+
+A equipe também experimentou a navegação com leitor de tela e o recurso de Libras. A experimentação dos recursos não constitui certificação de conformidade com WCAG nem validação de uma versão do instrumento em Libras.
+
 ## Como repetir
 
 Na raiz do projeto:
@@ -35,7 +43,7 @@ Para o teste concorrente, configure `SUS_TEST_DATABASE_URL` com um **PostgreSQL 
 
 Para repetir os 100 envios, as exportações e o ensaio de apresentação, siga [Demonstração](./DEMONSTRACAO.md). Os registros não representam participantes reais.
 
-## Dependências e pontos para concluir
+## Dependências e limites conhecidos
 
 A auditoria de produção registrou **8 entradas: 6 moderadas e 2 altas**, originadas de três avisos transitivos do ExcelJS:
 
@@ -43,6 +51,6 @@ A auditoria de produção registrou **8 entradas: 6 moderadas e 2 altas**, origi
 - [glob — GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g): exclusão de caminhos na busca de arquivos.
 - [uuid — GHSA-w5hq-g745-h8pq](https://github.com/advisories/GHSA-w5hq-g745-h8pq): limites de buffers em v3/v5/v6.
 
-O fluxo examinado gera XLSX em memória, não importa planilhas e usa UUID v4. Os caminhos descritos nos avisos não foram encontrados nesse fluxo. Não há correção compatível com as faixas transitivas atuais; mantivemos o lockfile e registramos a revisão como pendência. Isso não equivale a uma auditoria sem avisos ou a ausência de risco.
+O fluxo examinado gera XLSX em memória, não importa planilhas e usa UUID v4. Os caminhos descritos nos avisos não foram encontrados nesse fluxo. Não há correção compatível com as faixas transitivas atuais; a equipe revisou os apontamentos e decidiu manter o lockfile nesta entrega acadêmica. Isso não equivale a uma auditoria sem avisos ou a ausência de risco.
 
-Antes da apresentação, faltam a revisão e integração pela equipe, o ensaio no ambiente escolhido, a revisão manual com leitor de tela/Libras e o preparo dos três integrantes para o sorteio. A implantação pública depende da configuração do ambiente; os testes locais não comprovam o funcionamento no Vercel.
+A entrega técnica está integrada e publicada. O [roteiro de demonstração](./DEMONSTRACAO.md) orienta a apresentação do instrumento, da arquitetura e do fluxo principal. Como o apresentador será sorteado, os três integrantes devem conhecer o percurso completo e as decisões documentadas.
